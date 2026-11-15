@@ -1,5 +1,0 @@
-python_libs/
-vendor/
-.matplotlib/
-__pycache__/
-*.pyc

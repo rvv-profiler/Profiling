@@ -88,7 +88,7 @@ documentados en la cabecera de su script.
 
 ## Documentación
 
-- `rave-ext/README.md` y `rave-ext/README_EXTENDED.md`: perfilador y traza extendida.
+- `rave-ext/README.md`: perfilador y traza extendida.
 - `rave-ext/docs/PROFILER_JSON_API.md`: formato de los JSON de resultados.
 - `RiVEC/README.md` y `rvv-evaluation/README.md`: benchmarks y sus opciones.
-- `docs/`: notas de trabajo y tabla de instrucciones RVV.
+- `docs/`: tabla de instrucciones RVV.

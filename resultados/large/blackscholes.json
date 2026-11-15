@@ -1,13 +1,10 @@
 {
   "generator": "RAVE",
-  "binary": "RiVEC/_blackscholes/bin/blackscholes_vector.exe",
+  "binary": "blackscholes_vector.exe",
   "vlen_bits": 16384,
   "trace_extended": true,
   "accumulate_regions": false,
-  "RAW_DIST": true,
-  "WAW_DIST": true,
-  "WAR_DIST": true,
-  "region_count": 1,
+  "region_count": 3,
   "regions": [
     {
       "id": 0,
@@ -19,46 +16,328 @@
       "parent": null,
       "counters": {
         "moved_bytes": {
-          "total": 13709381122,
-          "scalar": 1454149122,
-          "vector": 12255232000
+          "total": 15214204761,
+          "scalar": 1464751961,
+          "vector": 13749452800
         },
         "flops": {
-          "total": 1384400958,
-          "scalar": 1591358,
-          "vector": 1382809600
+          "total": 1541687359,
+          "scalar": 1591359,
+          "vector": 1540096000
         },
         "global_stats": {
-          "avg_vl_elems": 512,
-          "avg_vl_bits": 16020.039492,
-          "avg_lmul": 0.980959,
-          "avg_occupancy": 0.996827,
+          "avg_vl_elems": 1551.574144,
+          "avg_vl_bits": 15745.460076,
+          "avg_lmul": 0.961027,
+          "avg_occupancy": 1,
           "vlen_bits": 16384,
-          "avg_vlmax_elems": 516.874471,
+          "avg_vlmax_elems": 1506.798479,
           "tu_effective": 0,
-          "ta_effective": 38400,
-          "unique_vector_registers": 5
+          "ta_effective": 0,
+          "unique_vector_registers": 6
         },
         "dependencies": {
           "scalar": {
-            "total": 14681600,
-            "raw": 5273600,
-            "waw": 4134400,
-            "war": 5273600
+            "total": 2086400,
+            "raw": 2086400,
+            "waw": 0,
+            "war": 0
           },
           "vector": {
-            "total": 15283200,
+            "total": 21670389,
             "raw": {
-              "count": 6451200,
-              "avg_dist": 4.037698
+              "count": 7180798,
+              "avg_dist": 2.254889,
+              "histogram": {
+                "1": 4569600,
+                "2": 1472000,
+                "3": 729600,
+                "4": 140800,
+                "5-8": 166400,
+                "9-16": 12800,
+                "17-32": 38399,
+                ">32": 51199
+              },
+              "cdf": {
+                "1": 0.636364,
+                "2": 0.841355,
+                "4": 0.962567,
+                "8": 0.985740,
+                "16": 0.987523,
+                "32": 0.992870,
+                "64": 0.996435
+              },
+              "percentiles": {
+                "median": 1,
+                "p90": 3,
+                "p99": 23.949408
+              }
             },
             "waw": {
-              "count": 2956800,
-              "avg_dist": 6.064935
+              "count": 7308794,
+              "avg_dist": 8.290678,
+              "histogram": {
+                "1": 1536000,
+                "2": 1497599,
+                "3": 1395200,
+                "4": 793600,
+                "5-8": 1164800,
+                "9-16": 371199,
+                "17-32": 204800,
+                ">32": 345596
+              },
+              "cdf": {
+                "1": 0.210158,
+                "2": 0.415061,
+                "4": 0.714536,
+                "8": 0.873906,
+                "16": 0.924694,
+                "32": 0.952715,
+                "64": 0.961471
+              },
+              "percentiles": {
+                "median": 3,
+                "p90": 12.596478,
+                "p99": 111.648476
+              }
             },
             "war": {
-              "count": 5875200,
-              "avg_dist": 5.594771
+              "count": 7180797,
+              "avg_dist": 5.971473,
+              "histogram": {
+                "1": 1087999,
+                "2": 2662400,
+                "3": 1292800,
+                "4": 934400,
+                "5-8": 627199,
+                "9-16": 153600,
+                "17-32": 192000,
+                ">32": 230399
+              },
+              "cdf": {
+                "1": 0.151515,
+                "2": 0.522282,
+                "4": 0.832442,
+                "8": 0.919786,
+                "16": 0.941177,
+                "32": 0.967915,
+                "64": 0.980392
+              },
+              "percentiles": {
+                "median": 2,
+                "p90": 7.320404,
+                "p99": 95.870013
+              }
+            },
+            "class_pairs": {
+              "load": {
+                "store": 320000,
+                "int_arith": 332800,
+                "fp_arith": 1984000,
+                "fused": 1036800,
+                "permutation": 230400,
+                "reduction": 0,
+                "mask": 0,
+                "vector_to_scalar": 0
+              },
+              "int_arith": {
+                "store": 268800,
+                "int_arith": 0,
+                "fp_arith": 12800,
+                "fused": 0,
+                "permutation": 12800,
+                "reduction": 0,
+                "mask": 0,
+                "vector_to_scalar": 0
+              },
+              "fp_arith": {
+                "store": 1344000,
+                "int_arith": 25600,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "vector_to_scalar": 0
+              },
+              "fused": {
+                "store": 499200,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "vector_to_scalar": 0
+              },
+              "permutation": {
+                "store": 128000,
+                "int_arith": 51200,
+                "fp_arith": 38400,
+                "fused": 38400,
+                "permutation": 12800,
+                "reduction": 0,
+                "mask": 0,
+                "vector_to_scalar": 0
+              },
+              "reduction": {
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "vector_to_scalar": 0
+              },
+              "mask": {
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "vector_to_scalar": 0
+              },
+              "scalar_to_vector": {
+                "store": 128000,
+                "int_arith": 51200,
+                "fp_arith": 140800,
+                "fused": 384000,
+                "permutation": 38400,
+                "reduction": 0,
+                "mask": 0,
+                "vector_to_scalar": 0
+              }
+            },
+            "instruction_overlap": {
+              "load": {
+                "load": 1600000,
+                "store": 320000,
+                "int_arith": 204800,
+                "fp_arith": 1241600,
+                "fused": 460800,
+                "permutation": 268800,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 0,
+                "vector_to_scalar": 0
+              },
+              "store": {
+                "load": 1740799,
+                "store": 268800,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 102400,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 678400,
+                "vector_to_scalar": 0
+              },
+              "int_arith": {
+                "load": 12800,
+                "store": 268800,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 12800,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 0,
+                "vector_to_scalar": 0
+              },
+              "fp_arith": {
+                "load": 25600,
+                "store": 1280000,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 0,
+                "vector_to_scalar": 0
+              },
+              "fused": {
+                "load": 0,
+                "store": 499200,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 0,
+                "vector_to_scalar": 0
+              },
+              "permutation": {
+                "load": 140800,
+                "store": 51200,
+                "int_arith": 76800,
+                "fp_arith": 64000,
+                "fused": 38400,
+                "permutation": 12800,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 12800,
+                "vector_to_scalar": 0
+              },
+              "reduction": {
+                "load": 0,
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 0,
+                "vector_to_scalar": 0
+              },
+              "mask": {
+                "load": 0,
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 0,
+                "vector_to_scalar": 0
+              },
+              "scalar_to_vector": {
+                "load": 576000,
+                "store": 102400,
+                "int_arith": 12800,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 25600,
+                "vector_to_scalar": 0
+              },
+              "vector_to_scalar": {
+                "load": 0,
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 0,
+                "vector_to_scalar": 0
+              }
+            },
+            "parallelism_available": {
+              "2": 1.547528,
+              "4": 2.619772,
+              "8": 4.651458,
+              "16": 8.637516
             }
           }
         },
@@ -74,20 +353,20 @@
         "memory_addresses": {
         },
         "instructions_previous_version": {
-          "total": 789016152,
-          "scalar": 774270551,
-          "vsetvl": 5670401,
-          "vector": 9075200,
+          "total": 877099695,
+          "scalar": 863096494,
+          "vsetvl": 3904001,
+          "vector": 10099200,
           "sew": [
             {
               "sew": 8,
-              "instr": 230400,
-              "elems": 117964800,
-              "avg_vl": 512,
+              "instr": 7065600,
+              "elems": 14116454400,
+              "avg_vl": 1997.913043,
               "elems_by_kind": {
-                "arith": 0,
+                "arith": 602931200,
                 "memory": {
-                  "unit_stride": 117964800,
+                  "unit_stride": 13513523200,
                   "strided": 0,
                   "indexed": 0
                 },
@@ -108,12 +387,12 @@
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 0,
                   "broadcast_vf_consumed_elements": 0,
-                  "total_active_elements_processed": 117964800
+                  "total_active_elements_processed": 14116454400
                 }
               },
               "movement_profile": {
                 "arithmetic_useful_ops": {
-                  "int_ops": 0,
+                  "int_ops": 294400,
                   "fp_ops": 0
                 },
                 "categories": {
@@ -138,9 +417,9 @@
                     "vrf_bytes_written": 0
                   },
                   "whole_register": {
-                    "instr": 0,
-                    "vrf_bytes_read": 0,
-                    "vrf_bytes_written": 0
+                    "instr": 294400,
+                    "vrf_bytes_read": 602931200,
+                    "vrf_bytes_written": 602931200
                   },
                   "mask_ops_scans": {
                     "instr": 0,
@@ -156,16 +435,16 @@
               },
               "policies": {
                 "policy_selection": {
-                  "tu_instructions": 0,
-                  "ta_instructions": 230400,
+                  "tu_instructions": 179200,
+                  "ta_instructions": 6886400,
                   "mu_masked_instructions": 0,
                   "ma_masked_instructions": 0
                 },
                 "preservation_pressure": {
                   "tail_preserved_elements": 0,
                   "mask_preserved_elements": 0,
-                  "active_written_elements": 117964800,
-                  "total_destination_elements": 176947200
+                  "active_written_elements": 14116454400,
+                  "total_destination_elements": 13664256000
                 }
               }
             },
@@ -261,13 +540,13 @@
             },
             {
               "sew": 32,
-              "instr": 8844800,
-              "elems": 4528537600,
+              "instr": 3033600,
+              "elems": 1553203200,
               "avg_vl": 512,
               "elems_by_kind": {
                 "arith": 1494220800,
                 "memory": {
-                  "unit_stride": 3034316800,
+                  "unit_stride": 58982400,
                   "strided": 0,
                   "indexed": 0
                 },
@@ -288,13 +567,13 @@
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 65536000,
                   "broadcast_vf_consumed_elements": 170393600,
-                  "total_active_elements_processed": 4528537600
+                  "total_active_elements_processed": 1553203200
                 }
               },
               "movement_profile": {
                 "arithmetic_useful_ops": {
-                  "int_ops": 716800,
-                  "fp_ops": 2201600
+                  "int_ops": 409600,
+                  "fp_ops": 2508800
                 },
                 "categories": {
                   "slides": {
@@ -328,24 +607,24 @@
                     "vrf_bytes_written": 0
                   },
                   "layout_conversions": {
-                    "instr": 128000,
-                    "vrf_bytes_read": 262144000,
-                    "vrf_bytes_written": 262144000
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
                   }
                 }
               },
               "policies": {
                 "policy_selection": {
-                  "tu_instructions": 2393600,
-                  "ta_instructions": 6451200,
+                  "tu_instructions": 0,
+                  "ta_instructions": 3033600,
                   "mu_masked_instructions": 0,
                   "ma_masked_instructions": 128000
                 },
                 "preservation_pressure": {
                   "tail_preserved_elements": 0,
                   "mask_preserved_elements": 0,
-                  "active_written_elements": 4486637000,
-                  "total_destination_elements": 4513792000
+                  "active_written_elements": 1511302600,
+                  "total_destination_elements": 1553203200
                 }
               }
             },
@@ -373,7 +652,7 @@
                   "scalar_to_vector": 0,
                   "vector_to_scalar": 0,
                   "scalar_result": 0,
-                  "vsetvl_config": 5670401
+                  "vsetvl_config": 3904001
                 },
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 0,
@@ -444,14 +723,20 @@
       },
       "instructions": {
         "configuration_setting": {
-          "vsetvli_counter": 5670401
+          "vsetvli_counter": 3609601,
+          "vsetivli_counter": 294400
         },
         "vector_loads_and_stores": {
           "unit_stride": {
-            "vle32_v_counter": 3507200,
-            "vse32_v_counter": 2419200,
+            "vle32_v_counter": 102400,
+            "vse32_v_counter": 12800,
             "vlm_v_counter": 128000,
             "vsm_v_counter": 102400
+          },
+          "whole_register": {
+            "vl1re32_v_counter": 3596800,
+            "vl1re64_v_counter": 268800,
+            "vs1r_v_counter": 2675200
           }
         },
         "vector_integer_arithmetic": {
@@ -474,7 +759,7 @@
             "vmerge_vvm_counter": 64000
           },
           "integer_move": {
-            "vmv_v_x_counter": 320000,
+            "vmv_v_x_counter": 12800,
             "vmv_v_i_counter": 102400
           }
         },
@@ -515,11 +800,1537 @@
             "vfmerge_vfm_counter": 38400
           },
           "move": {
-            "vfmv_v_f_counter": 396800
+            "vfmv_v_f_counter": 704000
           },
           "single_width_type_convert": {
             "vfcvt_x_f_v_counter": 76800,
             "vfcvt_f_x_v_counter": 51200
+          }
+        },
+        "vector_permutation": {
+          "whole_register_move": {
+            "vmv1r_v_counter": 294400
+          }
+        }
+      }
+    },
+    {
+      "id": 1,
+      "name": "INITIALIZATION",
+      "nesting": 1,
+      "rank": 0,
+      "thread": 0,
+      "executions": 1,
+      "parent": "GLOBAL_REGION",
+      "counters": {
+        "moved_bytes": {
+          "total": 1202065745,
+          "scalar": 1202065745,
+          "vector": 0
+        },
+        "flops": {
+          "total": 1239355,
+          "scalar": 1239355,
+          "vector": 0
+        },
+        "global_stats": {
+          "avg_vl_elems": 0,
+          "avg_vl_bits": 0,
+          "avg_lmul": 0,
+          "avg_occupancy": 0,
+          "vlen_bits": 16384,
+          "avg_vlmax_elems": 0,
+          "tu_effective": 0,
+          "ta_effective": 0,
+          "unique_vector_registers": 0
+        },
+        "dependencies": {
+          "scalar": {
+            "total": 0,
+            "raw": 0,
+            "waw": 0,
+            "war": 0
+          },
+          "vector": {
+            "total": 0,
+            "raw": {
+              "count": 0,
+              "avg_dist": 0,
+              "histogram": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5-8": 0,
+                "9-16": 0,
+                "17-32": 0,
+                ">32": 0
+              },
+              "cdf": {
+                "1": 0,
+                "2": 0,
+                "4": 0,
+                "8": 0,
+                "16": 0,
+                "32": 0,
+                "64": 0
+              },
+              "percentiles": {
+                "median": 0,
+                "p90": 0,
+                "p99": 0
+              }
+            },
+            "waw": {
+              "count": 0,
+              "avg_dist": 0,
+              "histogram": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5-8": 0,
+                "9-16": 0,
+                "17-32": 0,
+                ">32": 0
+              },
+              "cdf": {
+                "1": 0,
+                "2": 0,
+                "4": 0,
+                "8": 0,
+                "16": 0,
+                "32": 0,
+                "64": 0
+              },
+              "percentiles": {
+                "median": 0,
+                "p90": 0,
+                "p99": 0
+              }
+            },
+            "war": {
+              "count": 0,
+              "avg_dist": 0,
+              "histogram": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5-8": 0,
+                "9-16": 0,
+                "17-32": 0,
+                ">32": 0
+              },
+              "cdf": {
+                "1": 0,
+                "2": 0,
+                "4": 0,
+                "8": 0,
+                "16": 0,
+                "32": 0,
+                "64": 0
+              },
+              "percentiles": {
+                "median": 0,
+                "p90": 0,
+                "p99": 0
+              }
+            },
+            "class_pairs": {
+              "load": {
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "vector_to_scalar": 0
+              },
+              "int_arith": {
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "vector_to_scalar": 0
+              },
+              "fp_arith": {
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "vector_to_scalar": 0
+              },
+              "fused": {
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "vector_to_scalar": 0
+              },
+              "permutation": {
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "vector_to_scalar": 0
+              },
+              "reduction": {
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "vector_to_scalar": 0
+              },
+              "mask": {
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "vector_to_scalar": 0
+              },
+              "scalar_to_vector": {
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "vector_to_scalar": 0
+              }
+            },
+            "instruction_overlap": {
+              "load": {
+                "load": 0,
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 0,
+                "vector_to_scalar": 0
+              },
+              "store": {
+                "load": 0,
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 0,
+                "vector_to_scalar": 0
+              },
+              "int_arith": {
+                "load": 0,
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 0,
+                "vector_to_scalar": 0
+              },
+              "fp_arith": {
+                "load": 0,
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 0,
+                "vector_to_scalar": 0
+              },
+              "fused": {
+                "load": 0,
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 0,
+                "vector_to_scalar": 0
+              },
+              "permutation": {
+                "load": 0,
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 0,
+                "vector_to_scalar": 0
+              },
+              "reduction": {
+                "load": 0,
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 0,
+                "vector_to_scalar": 0
+              },
+              "mask": {
+                "load": 0,
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 0,
+                "vector_to_scalar": 0
+              },
+              "scalar_to_vector": {
+                "load": 0,
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 0,
+                "vector_to_scalar": 0
+              },
+              "vector_to_scalar": {
+                "load": 0,
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 0,
+                "vector_to_scalar": 0
+              }
+            },
+            "parallelism_available": {
+              "2": 0,
+              "4": 0,
+              "8": 0,
+              "16": 0
+            }
+          }
+        },
+        "masked": {
+          "masked_active_elements": 0,
+          "avg_density": 0
+        },
+        "memory_addresses": {
+        },
+        "instructions_previous_version": {
+          "total": 662145258,
+          "scalar": 662145258,
+          "vsetvl": 0,
+          "vector": 0,
+          "sew": [
+            {
+              "sew": 8,
+              "instr": 0,
+              "elems": 0,
+              "avg_vl": 0,
+              "elems_by_kind": {
+                "arith": 0,
+                "memory": {
+                  "unit_stride": 0,
+                  "strided": 0,
+                  "indexed": 0
+                },
+                "reduction": 0,
+                "mask": 0
+              },
+              "avg_stride_b": 0,
+              "stddev_stride_b": 0,
+              "scalar_vector_interface": {
+                "events_count": {
+                  "broadcast_vx": 0,
+                  "broadcast_vf": 0,
+                  "scalar_to_vector": 0,
+                  "vector_to_scalar": 0,
+                  "scalar_result": 0,
+                  "vsetvl_config": 0
+                },
+                "elements_affected": {
+                  "broadcast_vx_consumed_elements": 0,
+                  "broadcast_vf_consumed_elements": 0,
+                  "total_active_elements_processed": 0
+                }
+              },
+              "movement_profile": {
+                "arithmetic_useful_ops": {
+                  "int_ops": 0,
+                  "fp_ops": 0
+                },
+                "categories": {
+                  "slides": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "gathers": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "compress": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "reductions": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "whole_register": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "mask_ops_scans": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "layout_conversions": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  }
+                }
+              },
+              "policies": {
+                "policy_selection": {
+                  "tu_instructions": 0,
+                  "ta_instructions": 0,
+                  "mu_masked_instructions": 0,
+                  "ma_masked_instructions": 0
+                },
+                "preservation_pressure": {
+                  "tail_preserved_elements": 0,
+                  "mask_preserved_elements": 0,
+                  "active_written_elements": 0,
+                  "total_destination_elements": 0
+                }
+              }
+            },
+            {
+              "sew": 16,
+              "instr": 0,
+              "elems": 0,
+              "avg_vl": 0,
+              "elems_by_kind": {
+                "arith": 0,
+                "memory": {
+                  "unit_stride": 0,
+                  "strided": 0,
+                  "indexed": 0
+                },
+                "reduction": 0,
+                "mask": 0
+              },
+              "avg_stride_b": 0,
+              "stddev_stride_b": 0,
+              "scalar_vector_interface": {
+                "events_count": {
+                  "broadcast_vx": 0,
+                  "broadcast_vf": 0,
+                  "scalar_to_vector": 0,
+                  "vector_to_scalar": 0,
+                  "scalar_result": 0,
+                  "vsetvl_config": 0
+                },
+                "elements_affected": {
+                  "broadcast_vx_consumed_elements": 0,
+                  "broadcast_vf_consumed_elements": 0,
+                  "total_active_elements_processed": 0
+                }
+              },
+              "movement_profile": {
+                "arithmetic_useful_ops": {
+                  "int_ops": 0,
+                  "fp_ops": 0
+                },
+                "categories": {
+                  "slides": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "gathers": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "compress": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "reductions": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "whole_register": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "mask_ops_scans": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "layout_conversions": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  }
+                }
+              },
+              "policies": {
+                "policy_selection": {
+                  "tu_instructions": 0,
+                  "ta_instructions": 0,
+                  "mu_masked_instructions": 0,
+                  "ma_masked_instructions": 0
+                },
+                "preservation_pressure": {
+                  "tail_preserved_elements": 0,
+                  "mask_preserved_elements": 0,
+                  "active_written_elements": 0,
+                  "total_destination_elements": 0
+                }
+              }
+            },
+            {
+              "sew": 32,
+              "instr": 0,
+              "elems": 0,
+              "avg_vl": 0,
+              "elems_by_kind": {
+                "arith": 0,
+                "memory": {
+                  "unit_stride": 0,
+                  "strided": 0,
+                  "indexed": 0
+                },
+                "reduction": 0,
+                "mask": 0
+              },
+              "avg_stride_b": 0,
+              "stddev_stride_b": 0,
+              "scalar_vector_interface": {
+                "events_count": {
+                  "broadcast_vx": 0,
+                  "broadcast_vf": 0,
+                  "scalar_to_vector": 0,
+                  "vector_to_scalar": 0,
+                  "scalar_result": 0,
+                  "vsetvl_config": 0
+                },
+                "elements_affected": {
+                  "broadcast_vx_consumed_elements": 0,
+                  "broadcast_vf_consumed_elements": 0,
+                  "total_active_elements_processed": 0
+                }
+              },
+              "movement_profile": {
+                "arithmetic_useful_ops": {
+                  "int_ops": 0,
+                  "fp_ops": 0
+                },
+                "categories": {
+                  "slides": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "gathers": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "compress": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "reductions": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "whole_register": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "mask_ops_scans": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "layout_conversions": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  }
+                }
+              },
+              "policies": {
+                "policy_selection": {
+                  "tu_instructions": 0,
+                  "ta_instructions": 0,
+                  "mu_masked_instructions": 0,
+                  "ma_masked_instructions": 0
+                },
+                "preservation_pressure": {
+                  "tail_preserved_elements": 0,
+                  "mask_preserved_elements": 0,
+                  "active_written_elements": 0,
+                  "total_destination_elements": 0
+                }
+              }
+            },
+            {
+              "sew": 64,
+              "instr": 0,
+              "elems": 0,
+              "avg_vl": 0,
+              "elems_by_kind": {
+                "arith": 0,
+                "memory": {
+                  "unit_stride": 0,
+                  "strided": 0,
+                  "indexed": 0
+                },
+                "reduction": 0,
+                "mask": 0
+              },
+              "avg_stride_b": 0,
+              "stddev_stride_b": 0,
+              "scalar_vector_interface": {
+                "events_count": {
+                  "broadcast_vx": 0,
+                  "broadcast_vf": 0,
+                  "scalar_to_vector": 0,
+                  "vector_to_scalar": 0,
+                  "scalar_result": 0,
+                  "vsetvl_config": 0
+                },
+                "elements_affected": {
+                  "broadcast_vx_consumed_elements": 0,
+                  "broadcast_vf_consumed_elements": 0,
+                  "total_active_elements_processed": 0
+                }
+              },
+              "movement_profile": {
+                "arithmetic_useful_ops": {
+                  "int_ops": 0,
+                  "fp_ops": 0
+                },
+                "categories": {
+                  "slides": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "gathers": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "compress": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "reductions": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "whole_register": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "mask_ops_scans": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "layout_conversions": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  }
+                }
+              },
+              "policies": {
+                "policy_selection": {
+                  "tu_instructions": 0,
+                  "ta_instructions": 0,
+                  "mu_masked_instructions": 0,
+                  "ma_masked_instructions": 0
+                },
+                "preservation_pressure": {
+                  "tail_preserved_elements": 0,
+                  "mask_preserved_elements": 0,
+                  "active_written_elements": 0,
+                  "total_destination_elements": 0
+                }
+              }
+            }
+          ]
+        }
+      },
+      "instructions": {
+      }
+    },
+    {
+      "id": 2,
+      "name": "KERNEL",
+      "nesting": 1,
+      "rank": 0,
+      "thread": 0,
+      "executions": 1,
+      "parent": "GLOBAL_REGION",
+      "counters": {
+        "moved_bytes": {
+          "total": 13792975872,
+          "scalar": 43523072,
+          "vector": 13749452800
+        },
+        "flops": {
+          "total": 1540108800,
+          "scalar": 12800,
+          "vector": 1540096000
+        },
+        "global_stats": {
+          "avg_vl_elems": 1551.574144,
+          "avg_vl_bits": 15745.460076,
+          "avg_lmul": 0.961027,
+          "avg_occupancy": 1,
+          "vlen_bits": 16384,
+          "avg_vlmax_elems": 1506.798479,
+          "tu_effective": 0,
+          "ta_effective": 0,
+          "unique_vector_registers": 6
+        },
+        "dependencies": {
+          "scalar": {
+            "total": 2086400,
+            "raw": 2086400,
+            "waw": 0,
+            "war": 0
+          },
+          "vector": {
+            "total": 21670389,
+            "raw": {
+              "count": 7180798,
+              "avg_dist": 2.254889,
+              "histogram": {
+                "1": 4569600,
+                "2": 1472000,
+                "3": 729600,
+                "4": 140800,
+                "5-8": 166400,
+                "9-16": 12800,
+                "17-32": 38399,
+                ">32": 51199
+              },
+              "cdf": {
+                "1": 0.636364,
+                "2": 0.841355,
+                "4": 0.962567,
+                "8": 0.985740,
+                "16": 0.987523,
+                "32": 0.992870,
+                "64": 0.996435
+              },
+              "percentiles": {
+                "median": 1,
+                "p90": 3,
+                "p99": 23.949408
+              }
+            },
+            "waw": {
+              "count": 7308794,
+              "avg_dist": 8.290678,
+              "histogram": {
+                "1": 1536000,
+                "2": 1497599,
+                "3": 1395200,
+                "4": 793600,
+                "5-8": 1164800,
+                "9-16": 371199,
+                "17-32": 204800,
+                ">32": 345596
+              },
+              "cdf": {
+                "1": 0.210158,
+                "2": 0.415061,
+                "4": 0.714536,
+                "8": 0.873906,
+                "16": 0.924694,
+                "32": 0.952715,
+                "64": 0.961471
+              },
+              "percentiles": {
+                "median": 3,
+                "p90": 12.596478,
+                "p99": 111.648476
+              }
+            },
+            "war": {
+              "count": 7180797,
+              "avg_dist": 5.971473,
+              "histogram": {
+                "1": 1087999,
+                "2": 2662400,
+                "3": 1292800,
+                "4": 934400,
+                "5-8": 627199,
+                "9-16": 153600,
+                "17-32": 192000,
+                ">32": 230399
+              },
+              "cdf": {
+                "1": 0.151515,
+                "2": 0.522282,
+                "4": 0.832442,
+                "8": 0.919786,
+                "16": 0.941177,
+                "32": 0.967915,
+                "64": 0.980392
+              },
+              "percentiles": {
+                "median": 2,
+                "p90": 7.320404,
+                "p99": 95.870013
+              }
+            },
+            "class_pairs": {
+              "load": {
+                "store": 320000,
+                "int_arith": 332800,
+                "fp_arith": 1984000,
+                "fused": 1036800,
+                "permutation": 230400,
+                "reduction": 0,
+                "mask": 0,
+                "vector_to_scalar": 0
+              },
+              "int_arith": {
+                "store": 268800,
+                "int_arith": 0,
+                "fp_arith": 12800,
+                "fused": 0,
+                "permutation": 12800,
+                "reduction": 0,
+                "mask": 0,
+                "vector_to_scalar": 0
+              },
+              "fp_arith": {
+                "store": 1344000,
+                "int_arith": 25600,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "vector_to_scalar": 0
+              },
+              "fused": {
+                "store": 499200,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "vector_to_scalar": 0
+              },
+              "permutation": {
+                "store": 128000,
+                "int_arith": 51200,
+                "fp_arith": 38400,
+                "fused": 38400,
+                "permutation": 12800,
+                "reduction": 0,
+                "mask": 0,
+                "vector_to_scalar": 0
+              },
+              "reduction": {
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "vector_to_scalar": 0
+              },
+              "mask": {
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "vector_to_scalar": 0
+              },
+              "scalar_to_vector": {
+                "store": 128000,
+                "int_arith": 51200,
+                "fp_arith": 140800,
+                "fused": 384000,
+                "permutation": 38400,
+                "reduction": 0,
+                "mask": 0,
+                "vector_to_scalar": 0
+              }
+            },
+            "instruction_overlap": {
+              "load": {
+                "load": 1600000,
+                "store": 320000,
+                "int_arith": 204800,
+                "fp_arith": 1241600,
+                "fused": 460800,
+                "permutation": 268800,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 0,
+                "vector_to_scalar": 0
+              },
+              "store": {
+                "load": 1740799,
+                "store": 268800,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 102400,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 678400,
+                "vector_to_scalar": 0
+              },
+              "int_arith": {
+                "load": 12800,
+                "store": 268800,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 12800,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 0,
+                "vector_to_scalar": 0
+              },
+              "fp_arith": {
+                "load": 25600,
+                "store": 1280000,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 0,
+                "vector_to_scalar": 0
+              },
+              "fused": {
+                "load": 0,
+                "store": 499200,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 0,
+                "vector_to_scalar": 0
+              },
+              "permutation": {
+                "load": 140800,
+                "store": 51200,
+                "int_arith": 76800,
+                "fp_arith": 64000,
+                "fused": 38400,
+                "permutation": 12800,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 12800,
+                "vector_to_scalar": 0
+              },
+              "reduction": {
+                "load": 0,
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 0,
+                "vector_to_scalar": 0
+              },
+              "mask": {
+                "load": 0,
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 0,
+                "vector_to_scalar": 0
+              },
+              "scalar_to_vector": {
+                "load": 576000,
+                "store": 102400,
+                "int_arith": 12800,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 25600,
+                "vector_to_scalar": 0
+              },
+              "vector_to_scalar": {
+                "load": 0,
+                "store": 0,
+                "int_arith": 0,
+                "fp_arith": 0,
+                "fused": 0,
+                "permutation": 0,
+                "reduction": 0,
+                "mask": 0,
+                "scalar_to_vector": 0,
+                "vector_to_scalar": 0
+              }
+            },
+            "parallelism_available": {
+              "2": 1.547528,
+              "4": 2.619772,
+              "8": 4.651458,
+              "16": 8.637516
+            }
+          }
+        },
+        "masked": {
+          "masked_active_elements": 23635400,
+          "avg_density": 0.360648,
+          "arith": {
+            "instr": 128000,
+            "avg_density": 0.360648,
+            "stddev_density": 0.232994
+          }
+        },
+        "memory_addresses": {
+        },
+        "instructions_previous_version": {
+          "total": 114497702,
+          "scalar": 100494501,
+          "vsetvl": 3904001,
+          "vector": 10099200,
+          "sew": [
+            {
+              "sew": 8,
+              "instr": 7065600,
+              "elems": 14116454400,
+              "avg_vl": 1997.913043,
+              "elems_by_kind": {
+                "arith": 602931200,
+                "memory": {
+                  "unit_stride": 13513523200,
+                  "strided": 0,
+                  "indexed": 0
+                },
+                "reduction": 0,
+                "mask": 0
+              },
+              "avg_stride_b": 0,
+              "stddev_stride_b": 0,
+              "scalar_vector_interface": {
+                "events_count": {
+                  "broadcast_vx": 0,
+                  "broadcast_vf": 0,
+                  "scalar_to_vector": 0,
+                  "vector_to_scalar": 0,
+                  "scalar_result": 0,
+                  "vsetvl_config": 0
+                },
+                "elements_affected": {
+                  "broadcast_vx_consumed_elements": 0,
+                  "broadcast_vf_consumed_elements": 0,
+                  "total_active_elements_processed": 14116454400
+                }
+              },
+              "movement_profile": {
+                "arithmetic_useful_ops": {
+                  "int_ops": 294400,
+                  "fp_ops": 0
+                },
+                "categories": {
+                  "slides": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "gathers": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "compress": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "reductions": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "whole_register": {
+                    "instr": 294400,
+                    "vrf_bytes_read": 602931200,
+                    "vrf_bytes_written": 602931200
+                  },
+                  "mask_ops_scans": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "layout_conversions": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  }
+                }
+              },
+              "policies": {
+                "policy_selection": {
+                  "tu_instructions": 179200,
+                  "ta_instructions": 6886400,
+                  "mu_masked_instructions": 0,
+                  "ma_masked_instructions": 0
+                },
+                "preservation_pressure": {
+                  "tail_preserved_elements": 0,
+                  "mask_preserved_elements": 0,
+                  "active_written_elements": 14116454400,
+                  "total_destination_elements": 13664256000
+                }
+              }
+            },
+            {
+              "sew": 16,
+              "instr": 0,
+              "elems": 0,
+              "avg_vl": 0,
+              "elems_by_kind": {
+                "arith": 0,
+                "memory": {
+                  "unit_stride": 0,
+                  "strided": 0,
+                  "indexed": 0
+                },
+                "reduction": 0,
+                "mask": 0
+              },
+              "avg_stride_b": 0,
+              "stddev_stride_b": 0,
+              "scalar_vector_interface": {
+                "events_count": {
+                  "broadcast_vx": 0,
+                  "broadcast_vf": 0,
+                  "scalar_to_vector": 0,
+                  "vector_to_scalar": 0,
+                  "scalar_result": 0,
+                  "vsetvl_config": 0
+                },
+                "elements_affected": {
+                  "broadcast_vx_consumed_elements": 0,
+                  "broadcast_vf_consumed_elements": 0,
+                  "total_active_elements_processed": 0
+                }
+              },
+              "movement_profile": {
+                "arithmetic_useful_ops": {
+                  "int_ops": 0,
+                  "fp_ops": 0
+                },
+                "categories": {
+                  "slides": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "gathers": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "compress": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "reductions": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "whole_register": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "mask_ops_scans": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "layout_conversions": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  }
+                }
+              },
+              "policies": {
+                "policy_selection": {
+                  "tu_instructions": 0,
+                  "ta_instructions": 0,
+                  "mu_masked_instructions": 0,
+                  "ma_masked_instructions": 0
+                },
+                "preservation_pressure": {
+                  "tail_preserved_elements": 0,
+                  "mask_preserved_elements": 0,
+                  "active_written_elements": 0,
+                  "total_destination_elements": 0
+                }
+              }
+            },
+            {
+              "sew": 32,
+              "instr": 3033600,
+              "elems": 1553203200,
+              "avg_vl": 512,
+              "elems_by_kind": {
+                "arith": 1494220800,
+                "memory": {
+                  "unit_stride": 58982400,
+                  "strided": 0,
+                  "indexed": 0
+                },
+                "reduction": 0,
+                "mask": 0
+              },
+              "avg_stride_b": 0,
+              "stddev_stride_b": 0,
+              "scalar_vector_interface": {
+                "events_count": {
+                  "broadcast_vx": 128000,
+                  "broadcast_vf": 332800,
+                  "scalar_to_vector": 716800,
+                  "vector_to_scalar": 0,
+                  "scalar_result": 0,
+                  "vsetvl_config": 0
+                },
+                "elements_affected": {
+                  "broadcast_vx_consumed_elements": 65536000,
+                  "broadcast_vf_consumed_elements": 170393600,
+                  "total_active_elements_processed": 1553203200
+                }
+              },
+              "movement_profile": {
+                "arithmetic_useful_ops": {
+                  "int_ops": 409600,
+                  "fp_ops": 2508800
+                },
+                "categories": {
+                  "slides": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "gathers": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "compress": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "reductions": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "whole_register": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "mask_ops_scans": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "layout_conversions": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  }
+                }
+              },
+              "policies": {
+                "policy_selection": {
+                  "tu_instructions": 0,
+                  "ta_instructions": 3033600,
+                  "mu_masked_instructions": 0,
+                  "ma_masked_instructions": 128000
+                },
+                "preservation_pressure": {
+                  "tail_preserved_elements": 0,
+                  "mask_preserved_elements": 0,
+                  "active_written_elements": 1511302600,
+                  "total_destination_elements": 1553203200
+                }
+              }
+            },
+            {
+              "sew": 64,
+              "instr": 0,
+              "elems": 0,
+              "avg_vl": 0,
+              "elems_by_kind": {
+                "arith": 0,
+                "memory": {
+                  "unit_stride": 0,
+                  "strided": 0,
+                  "indexed": 0
+                },
+                "reduction": 0,
+                "mask": 0
+              },
+              "avg_stride_b": 0,
+              "stddev_stride_b": 0,
+              "scalar_vector_interface": {
+                "events_count": {
+                  "broadcast_vx": 0,
+                  "broadcast_vf": 0,
+                  "scalar_to_vector": 0,
+                  "vector_to_scalar": 0,
+                  "scalar_result": 0,
+                  "vsetvl_config": 3904001
+                },
+                "elements_affected": {
+                  "broadcast_vx_consumed_elements": 0,
+                  "broadcast_vf_consumed_elements": 0,
+                  "total_active_elements_processed": 0
+                }
+              },
+              "movement_profile": {
+                "arithmetic_useful_ops": {
+                  "int_ops": 0,
+                  "fp_ops": 0
+                },
+                "categories": {
+                  "slides": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "gathers": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "compress": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "reductions": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "whole_register": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "mask_ops_scans": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  },
+                  "layout_conversions": {
+                    "instr": 0,
+                    "vrf_bytes_read": 0,
+                    "vrf_bytes_written": 0
+                  }
+                }
+              },
+              "policies": {
+                "policy_selection": {
+                  "tu_instructions": 0,
+                  "ta_instructions": 0,
+                  "mu_masked_instructions": 0,
+                  "ma_masked_instructions": 0
+                },
+                "preservation_pressure": {
+                  "tail_preserved_elements": 0,
+                  "mask_preserved_elements": 0,
+                  "active_written_elements": 0,
+                  "total_destination_elements": 0
+                }
+              }
+            }
+          ]
+        }
+      },
+      "instructions": {
+        "configuration_setting": {
+          "vsetvli_counter": 3609601,
+          "vsetivli_counter": 294400
+        },
+        "vector_loads_and_stores": {
+          "unit_stride": {
+            "vle32_v_counter": 102400,
+            "vse32_v_counter": 12800,
+            "vlm_v_counter": 128000,
+            "vsm_v_counter": 102400
+          },
+          "whole_register": {
+            "vl1re32_v_counter": 3596800,
+            "vl1re64_v_counter": 268800,
+            "vs1r_v_counter": 2675200
+          }
+        },
+        "vector_integer_arithmetic": {
+          "single_width_add_subtract": {
+            "vadd_vx_counter": 38400,
+            "vsub_vx_counter": 12800
+          },
+          "bitwise_logical": {
+            "vand_vx_counter": 12800,
+            "vor_vx_counter": 12800
+          },
+          "single_width_shift": {
+            "vsll_vx_counter": 38400,
+            "vsrl_vv_counter": 12800
+          },
+          "integer_compare": {
+            "vmseq_vv_counter": 12800
+          },
+          "integer_merge": {
+            "vmerge_vvm_counter": 64000
+          },
+          "integer_move": {
+            "vmv_v_x_counter": 12800,
+            "vmv_v_i_counter": 102400
+          }
+        },
+        "vector_floating_point": {
+          "single_width_add_subtract": {
+            "vfadd_vv_counter": 76800,
+            "vfadd_vf_counter": 51200,
+            "vfsub_vv_counter": 243200,
+            "vfsub_vf_counter": 12800
+          },
+          "single_width_multiply_divide": {
+            "vfmul_vv_counter": 448000,
+            "vfmul_vf_counter": 102400,
+            "vfdiv_vv_counter": 51200
+          },
+          "single_width_fused_multiply_add": {
+            "vfmacc_vv_counter": 89600,
+            "vfmacc_vf_counter": 38400,
+            "vfmadd_vv_counter": 371200
+          },
+          "square_root": {
+            "vfsqrt_v_counter": 12800
+          },
+          "min_max": {
+            "vfmin_vf_counter": 38400,
+            "vfmax_vf_counter": 51200
+          },
+          "sign_injection": {
+            "vfsgnjn_vv_counter": 12800,
+            "vfsgnjx_vv_counter": 38400
+          },
+          "compare": {
+            "vmflt_vv_counter": 64000,
+            "vmflt_vf_counter": 12800,
+            "vmfle_vv_counter": 12800
+          },
+          "merge": {
+            "vfmerge_vfm_counter": 38400
+          },
+          "move": {
+            "vfmv_v_f_counter": 704000
+          },
+          "single_width_type_convert": {
+            "vfcvt_x_f_v_counter": 76800,
+            "vfcvt_f_x_v_counter": 51200
+          }
+        },
+        "vector_permutation": {
+          "whole_register_move": {
+            "vmv1r_v_counter": 294400
           }
         }
       }

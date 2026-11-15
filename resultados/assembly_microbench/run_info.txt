@@ -1,5 +1,0 @@
-fecha:    Fri 30 Oct 17:41:23 CET 2026
-VLEN:     256
-ITERS:    por subgrupo
-EXTRA:    zfh=true,zvfh=true
-TIMEOUT:  600

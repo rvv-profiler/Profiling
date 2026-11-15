@@ -5,8 +5,6 @@
 # arbol de resultados/ y replica su estructura bajo FIGURAS/:
 #
 #   resultados/<carpeta>/<app>.json -> FIGURAS/<carpeta>/<APP>/<region>/*.png
-set -euo pipefail
-cd "$(dirname "$0")"
 
 # Dependencias Python locales (numpy, matplotlib) instaladas en python_libs/
 # con las ruedas de vendor/: el Python del sistema no las trae.
@@ -31,15 +29,17 @@ echo "Procesando ${#JSONS[@]} JSON de $RESULTADOS ..."
 for archivo in "${JSONS[@]}"; do
 	# Carpeta relativa del JSON respecto a resultados/: replica la estructura
 	rel_dir=$(dirname "${archivo#$RESULTADOS/}")
-	dir_figuras="FIGURAS/$rel_dir"
+	dir_figuras="FIGURAS/individuales/$rel_dir"
 	mkdir -p "$dir_figuras"
 	echo "Procesando: $archivo"
-	python3 ../rave-ext/utils/generate_figures.py -o "$dir_figuras" "$archivo"
+	python3 ../rave-ext/utils/figures/generate_figures.py -o "$dir_figuras" "$archivo"
 done
 
 # Ranking de instrucciones: lee todos los JSON de ../resultados y escribe
 # sus CSV y figuras en salida_ranking/.
 echo "Generando ranking de instrucciones..."
-python3 ranking_instrucciones.py
+
+python3 grafica_ocupacion_vl.py >/dev/null 2>&1 || echo "Error al generar figura de ocupacion de VL"
+cd FIGURAS && python3 ../ranking_instrucciones.py >/dev/null 2>&1 || echo "Error al generar el ranking" && cd -
 
 echo "Procesamiento completado."

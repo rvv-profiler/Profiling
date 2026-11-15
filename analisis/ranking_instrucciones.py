@@ -93,7 +93,10 @@ def percentil(valores: Iterable[float], p: float) -> float:
     if len(vals) == 1:
         return vals[0]
     if np is not None:
-        return float(np.percentile(vals, p, method="linear"))
+        try:
+            return float(np.percentile(vals, p, method="linear"))
+        except TypeError:
+            return float(np.percentile(vals, p, interpolation="linear"))
     k = (len(vals) - 1) * p / 100.0
     f = math.floor(k)
     c = math.ceil(k)
@@ -587,22 +590,28 @@ def _importar_matplotlib():
     try:
         import matplotlib
 
-        matplotlib.use("Agg")
+        try:
+            matplotlib.use("Agg")
+        except Exception:
+            pass
         import matplotlib.pyplot as plt
         from matplotlib.patches import Patch
     except Exception as exc:
         return None, None, None, exc
-    plt.rcParams.update(
-        {
-            "font.size": 9,
-            "axes.titlesize": 11,
-            "axes.labelsize": 9,
-            "xtick.labelsize": 8,
-            "ytick.labelsize": 8,
-            "figure.facecolor": "white",
-            "axes.facecolor": "white",
-        }
-    )
+    try:
+        plt.rcParams.update(
+            {
+                "font.size": 9,
+                "axes.titlesize": 11,
+                "axes.labelsize": 9,
+                "xtick.labelsize": 8,
+                "ytick.labelsize": 8,
+                "figure.facecolor": "white",
+                "axes.facecolor": "white",
+            }
+        )
+    except Exception:
+        pass
     return plt, Patch, matplotlib, None
 
 
@@ -703,7 +712,10 @@ def figura_barras(
     ax.grid(axis="x", alpha=0.25)
     ax.set_axisbelow(True)
     _leyenda_secciones(ax, seleccion, Patch)
-    fig.tight_layout()
+    try:
+        fig.tight_layout()
+    except Exception:
+        pass
     _guardar(fig, plt, ruta, dpi)
 
 
@@ -761,7 +773,10 @@ def figura_paneles_seccion(
     for idx in range(len(secciones), nrows * ncols):
         axes[idx // ncols][idx % ncols].axis("off")
     fig.suptitle(titulo)
-    fig.tight_layout()
+    try:
+        fig.tight_layout()
+    except Exception:
+        pass
     _guardar(fig, plt, ruta, dpi)
 
 
@@ -791,20 +806,29 @@ def figura_boxplot(
         colores.append(color_seccion(fila["seccion"]))
 
     fig, ax = plt.subplots(figsize=(12.0, max(5.0, min(9.0, 0.25 * len(seleccion) + 3.5))))
-    bp = ax.boxplot(
-        datos,
-        tick_labels=etiquetas,
-        patch_artist=True,
-        showmeans=True,
-        medianprops={"color": "#111111", "linewidth": 1.4},
-        meanprops={
+    bp_kwargs: dict[str, Any] = {
+        "patch_artist": True,
+        "showmeans": True,
+        "medianprops": {"color": "#111111", "linewidth": 1.4},
+        "meanprops": {
             "marker": "D",
             "markerfacecolor": "white",
             "markeredgecolor": "#111111",
             "markersize": 3,
         },
-        flierprops={"marker": "o", "markersize": 2, "markerfacecolor": "none"},
-    )
+        "flierprops": {"marker": "o", "markersize": 2, "markerfacecolor": "none"},
+    }
+    # En matplotlib >= 3.9 se introdujo 'tick_labels' y se deprecó 'labels'.
+    # En versiones anteriores (< 3.9), 'tick_labels' no existe y provoca TypeError.
+    try:
+        bp = ax.boxplot(datos, tick_labels=etiquetas, **bp_kwargs)
+    except TypeError:
+        try:
+            bp = ax.boxplot(datos, labels=etiquetas, **bp_kwargs)
+        except TypeError:
+            bp = ax.boxplot(datos, **bp_kwargs)
+            ax.set_xticks(range(1, len(etiquetas) + 1))
+            ax.set_xticklabels(etiquetas)
     for caja, color in zip(bp["boxes"], colores):
         caja.set_facecolor(color)
         caja.set_alpha(0.75)
@@ -816,10 +840,19 @@ def figura_boxplot(
     )
     ax.grid(axis="y", alpha=0.25)
     ax.set_axisbelow(True)
-    ax.tick_params(axis="x", rotation=45, labelsize=7)
+    try:
+        ax.tick_params(axis="x", labelrotation=45, labelsize=7)
+    except TypeError:
+        try:
+            ax.tick_params(axis="x", rotation=45, labelsize=7)
+        except TypeError:
+            ax.tick_params(axis="x", labelsize=7)
     for label in ax.get_xticklabels():
         label.set_horizontalalignment("right")
-    fig.tight_layout()
+    try:
+        fig.tight_layout()
+    except Exception:
+        pass
     _guardar(fig, plt, ruta, dpi)
 
 
@@ -876,8 +909,20 @@ def figura_heatmap(
     ax.set_title(f"Presencia por aplicación (top {len(seleccion)} instrucciones)", fontsize=10)
     ax.set_xlabel("Aplicaciones agrupadas por conjunto/familia")
     cbar = fig.colorbar(im, ax=ax, fraction=0.025, pad=0.02, ticks=[0, 1])
-    cbar.ax.set_yticklabels(["ausente", "presente"])
-    fig.tight_layout()
+    try:
+        if hasattr(cbar, "set_ticklabels"):
+            cbar.set_ticklabels(["ausente", "presente"])
+        else:
+            cbar.ax.set_yticklabels(["ausente", "presente"])
+    except Exception:
+        try:
+            cbar.ax.set_yticklabels(["ausente", "presente"])
+        except Exception:
+            pass
+    try:
+        fig.tight_layout()
+    except Exception:
+        pass
     _guardar(fig, plt, ruta, dpi)
 
 
@@ -937,7 +982,10 @@ def figura_evolucion(
     ax.grid(axis="y", alpha=0.25)
     ax.set_axisbelow(True)
     ax.legend(fontsize=7, loc="upper left", bbox_to_anchor=(1.01, 1.0), framealpha=0.9)
-    fig.tight_layout()
+    try:
+        fig.tight_layout()
+    except Exception:
+        pass
     _guardar(fig, plt, ruta, dpi)
 
 
