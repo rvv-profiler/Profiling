@@ -458,6 +458,19 @@ def resumir_ranking(
                 "cuenta_total": cuenta_total,
             }
         )
+
+    # Normalizar frecuencia_seccion_media_pct al 100% por seccion:
+    # se suman las frecuencias de cada instruccion/familia y se divide entre la suma de la seccion.
+    totales_seccion_media: dict[str, float] = defaultdict(float)
+    for fila in filas:
+        totales_seccion_media[fila["seccion"]] += fila["frecuencia_seccion_media_pct"]
+
+    for fila in filas:
+        sec = fila["seccion"]
+        tot_sec = totales_seccion_media.get(sec, 0.0)
+        if tot_sec > 0:
+            fila["frecuencia_seccion_media_pct"] = 100.0 * (fila["frecuencia_seccion_media_pct"] / tot_sec)
+
     return filas
 
 
@@ -658,12 +671,28 @@ def figura_barras(
     seleccion = filas[:top][::-1]
     if not seleccion:
         return
-    nombres = [f["nombre"] for f in seleccion]
+
+    # Si hay nombres duplicados en la selección (p. ej. familias que comparten
+    # nombre entre secciones como single_width_add_subtract en FP y entera),
+    # añadimos la sección entre paréntesis para desambiguar la etiqueta.
+    conteo_nombres: dict[str, int] = defaultdict(int)
+    for f in seleccion:
+        conteo_nombres[f["nombre"]] += 1
+
+    nombres = [
+        f"{f['nombre']} ({etiqueta_seccion(f['seccion'])})"
+        if conteo_nombres[f["nombre"]] > 1
+        else f["nombre"]
+        for f in seleccion
+    ]
     valores = [f[valor] for f in seleccion]
     colores = [color_seccion(f["seccion"]) for f in seleccion]
+    y_pos = list(range(len(seleccion)))
 
     fig, ax = plt.subplots(figsize=(10.5, max(4.5, 0.34 * len(seleccion) + 1.7)))
-    barras = ax.barh(nombres, valores, color=colores, edgecolor="#333333", linewidth=0.6)
+    barras = ax.barh(y_pos, valores, color=colores, edgecolor="#333333", linewidth=0.6)
+    ax.set_yticks(y_pos)
+    ax.set_yticklabels(nombres)
 
     if error_inf and error_sup:
         xerr = [
@@ -672,7 +701,7 @@ def figura_barras(
         ]
         ax.errorbar(
             valores,
-            range(len(seleccion)),
+            y_pos,
             xerr=xerr,
             fmt="none",
             ecolor="#333333",
@@ -683,7 +712,7 @@ def figura_barras(
     if mediana:
         ax.scatter(
             [f[mediana] for f in seleccion],
-            range(len(seleccion)),
+            y_pos,
             marker="|",
             s=70,
             color="black",
@@ -707,6 +736,7 @@ def figura_barras(
             color="#111111",
         )
     ax.set_xlim(0.0, limite)
+    ax.set_ylim(-0.8, len(seleccion) - 0.2)
     ax.set_xlabel(xlabel)
     ax.set_title(titulo)
     ax.grid(axis="x", alpha=0.25)
@@ -753,7 +783,10 @@ def figura_paneles_seccion(
             continue
         nombres = [f["nombre"] for f in sub]
         valores = [f[valor] for f in sub]
-        ax.barh(nombres, valores, color=color_seccion(seccion), edgecolor="#333333", linewidth=0.5)
+        y_pos = list(range(len(sub)))
+        ax.barh(y_pos, valores, color=color_seccion(seccion), edgecolor="#333333", linewidth=0.5)
+        ax.set_yticks(y_pos)
+        ax.set_yticklabels(nombres)
         maximo = max(valores) if valores else 0.0
         limite = max(1.0, maximo * 1.25)
         for i, valor_fila in enumerate(valores):
@@ -765,6 +798,7 @@ def figura_paneles_seccion(
                 fontsize=6.5,
             )
         ax.set_xlim(0.0, limite)
+        ax.set_ylim(-0.8, len(sub) - 0.2)
         ax.set_title(etiqueta_seccion(seccion), fontsize=9)
         ax.set_xlabel(xlabel, fontsize=7)
         ax.grid(axis="x", alpha=0.25)
@@ -792,6 +826,10 @@ def figura_boxplot(
     seleccion = filas[:top][::-1]
     if not seleccion:
         return
+    conteo_nombres: dict[str, int] = defaultdict(int)
+    for f in seleccion:
+        conteo_nombres[f["nombre"]] += 1
+
     datos: list[list[float]] = []
     etiquetas: list[str] = []
     colores: list[str] = []
@@ -802,7 +840,12 @@ def figura_boxplot(
         else:
             valores = [100.0 * apps[a].fam_global.get(key, 0.0) for a in apps_ordenadas]
         datos.append(valores)
-        etiquetas.append(fila["nombre"])
+        nombre_etiqueta = (
+            f"{fila['nombre']} ({etiqueta_seccion(fila['seccion'])})"
+            if conteo_nombres[fila["nombre"]] > 1
+            else fila["nombre"]
+        )
+        etiquetas.append(nombre_etiqueta)
         colores.append(color_seccion(fila["seccion"]))
 
     fig, ax = plt.subplots(figsize=(12.0, max(5.0, min(9.0, 0.25 * len(seleccion) + 3.5))))
@@ -868,46 +911,64 @@ def figura_heatmap(
     seleccion = filas[:top]
     if not seleccion or not apps_ordenadas:
         return
-    matriz: list[list[int]] = []
-    for fila in seleccion:
-        key = fila["_key"]
-        if fila["tipo"] == "instruccion":
-            matriz.append([1 if apps[a].inst_present.get(key, False) else 0 for a in apps_ordenadas])
-        else:
-            matriz.append([1 if apps[a].fam_present.get(key, False) else 0 for a in apps_ordenadas])
 
     ordenadas = sorted(
         apps_ordenadas,
         key=lambda a: (orden_conjunto(apps[a].conjunto), apps[a].familia, a),
     )
-    # Reordenar columnas de la matriz.
-    indice = {a: i for i, a in enumerate(apps_ordenadas)}
-    matriz = [[fila[indice[a]] for a in ordenadas] for fila in matriz]
 
-    grupos: list[tuple[int, int, str]] = []
-    inicio = 0
-    for i in range(1, len(ordenadas) + 1):
-        if i == len(ordenadas) or (apps[ordenadas[i]].conjunto, apps[ordenadas[i]].familia) != (
-            apps[ordenadas[inicio]].conjunto,
-            apps[ordenadas[inicio]].familia,
-        ):
-            grupos.append((inicio, i, f"{apps[ordenadas[inicio]].conjunto}/{apps[ordenadas[inicio]].familia}"))
-            inicio = i
+    # Etiquetas eje X: una columna por aplicación/benchmark consolidando tamaños
+    # (ej. RiVEC/axpy.json para axpy de RiVEC en tiny, small, medium o large)
+    etiquetas_x: list[str] = []
+    for a in ordenadas:
+        st = apps[a]
+        bench = st.configs[0].benchmark if st.configs else a.split("/")[-1]
+        if st.conjunto.lower() == "rivec":
+            etiquetas_x.append(f"RiVEC/{bench}.json")
+        else:
+            etiquetas_x.append(f"{st.conjunto}/{bench}.json")
 
-    ancho = min(30.0, max(10.0, len(ordenadas) * 0.085))
-    alto = max(5.0, 0.34 * len(seleccion) + 2.0)
+    matriz: list[list[int]] = []
+    for fila in seleccion:
+        key = fila["_key"]
+        if fila["tipo"] == "instruccion":
+            matriz.append([1 if apps[a].inst_present.get(key, False) else 0 for a in ordenadas])
+        else:
+            matriz.append([1 if apps[a].fam_present.get(key, False) else 0 for a in ordenadas])
+
+    conteo_nombres: dict[str, int] = defaultdict(int)
+    for f in seleccion:
+        conteo_nombres[f["nombre"]] += 1
+
+    etiquetas_y = [
+        f"{f['nombre']} ({etiqueta_seccion(f['seccion'])})"
+        if conteo_nombres[f["nombre"]] > 1
+        else f["nombre"]
+        for f in seleccion
+    ]
+
+    n_cols = len(ordenadas)
+    n_filas = len(seleccion)
+    ancho = max(8.5, min(28.0, 0.55 * n_cols + 3.0))
+    alto = max(5.0, 0.34 * n_filas + 2.2)
     fig, ax = plt.subplots(figsize=(ancho, alto))
     im = ax.imshow(matriz, aspect="auto", interpolation="nearest", cmap="Blues", vmin=0, vmax=1)
-    ax.set_yticks(range(len(seleccion)))
-    ax.set_yticklabels([f["nombre"] for f in seleccion], fontsize=7)
-    centros = [(a + b) / 2.0 for a, b, _ in grupos]
-    etiquetas = [g[2] for g in grupos]
-    ax.set_xticks(centros)
-    ax.set_xticklabels(etiquetas, rotation=45, ha="right", fontsize=7)
-    for a, b, _ in grupos[1:]:
-        ax.axvline(b - 0.5, color="#333333", linewidth=0.8, alpha=0.7)
-    ax.set_title(f"Presencia por aplicación (top {len(seleccion)} instrucciones)", fontsize=10)
-    ax.set_xlabel("Aplicaciones agrupadas por conjunto/familia")
+
+    ax.set_yticks(range(n_filas))
+    ax.set_yticklabels(etiquetas_y, fontsize=7)
+
+    ax.set_xticks(range(n_cols))
+    ax.set_xticklabels(etiquetas_x, rotation=45, ha="right", fontsize=7.5)
+
+    # Si hay varios conjuntos o familias, colocar líneas divisorias
+    for i in range(1, len(ordenadas)):
+        prev_st = apps[ordenadas[i - 1]]
+        curr_st = apps[ordenadas[i]]
+        if (prev_st.conjunto, prev_st.familia) != (curr_st.conjunto, curr_st.familia):
+            ax.axvline(i - 0.5, color="#333333", linewidth=1.0, alpha=0.6, linestyle="--")
+
+    ax.set_title(f"Presencia de instrucciones por aplicación (top {n_filas})", fontsize=10)
+    ax.set_xlabel("Aplicación", fontsize=8)
     cbar = fig.colorbar(im, ax=ax, fraction=0.025, pad=0.02, ticks=[0, 1])
     try:
         if hasattr(cbar, "set_ticklabels"):
@@ -1312,18 +1373,6 @@ def main() -> int:
                     plt,
                 )
                 generadas.append(f"evolucion_tamano_frecuencia.{args.formato}")
-                figura_evolucion(
-                    evolucion_inst_global,
-                    "prevalencia_pct",
-                    "Evolución de la prevalencia con el tamaño (RiVEC)",
-                    "Aplicaciones donde aparece [%]",
-                    figuras / f"evolucion_tamano_prevalencia.{args.formato}",
-                    min(args.top, 12),
-                    args.dpi,
-                    plt,
-                    ylim=(0.0, 100.0),
-                )
-                generadas.append(f"evolucion_tamano_prevalencia.{args.formato}")
 
     resumen = {
         "resultados": os.path.relpath(args.resultados, BASE),

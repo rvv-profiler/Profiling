@@ -16,8 +16,8 @@
       "parent": null,
       "counters": {
         "moved_bytes": {
-          "total": 33897630,
-          "scalar": 29703326,
+          "total": 33897835,
+          "scalar": 29703531,
           "vector": 4194304
         },
         "flops": {
@@ -336,8 +336,8 @@
             "parallelism_available": {
               "2": 1.499959,
               "4": 2.499959,
-              "8": 4.499959,
-              "16": 8.499959
+              "8": 4.499919,
+              "16": 8.499878
             }
           }
         },
@@ -348,8 +348,8 @@
         "memory_addresses": {
         },
         "instructions_previous_version": {
-          "total": 12401095,
-          "scalar": 12368325,
+          "total": 12401189,
+          "scalar": 12368419,
           "vsetvl": 8193,
           "vector": 24577,
           "sew": [
@@ -1083,8 +1083,8 @@
             "parallelism_available": {
               "2": 1.499959,
               "4": 2.499959,
-              "8": 4.499959,
-              "16": 8.499959
+              "8": 4.499919,
+              "16": 8.499878
             }
           }
         },

@@ -16,8 +16,8 @@
       "parent": null,
       "counters": {
         "moved_bytes": {
-          "total": 124034275,
-          "scalar": 118911587,
+          "total": 124034261,
+          "scalar": 118911573,
           "vector": 5122688
         },
         "flops": {
@@ -132,12 +132,12 @@
             "class_pairs": {
               "load": {
                 "store": 0,
-                "int_arith": 1,
+                "int_arith": 0,
                 "fp_arith": 2560,
                 "fused": 0,
                 "permutation": 40,
                 "reduction": 0,
-                "mask": 0,
+                "mask": 1,
                 "vector_to_scalar": 0
               },
               "int_arith": {
@@ -147,7 +147,7 @@
                 "fused": 0,
                 "permutation": 0,
                 "reduction": 0,
-                "mask": 1,
+                "mask": 0,
                 "vector_to_scalar": 0
               },
               "fp_arith": {
@@ -197,7 +197,7 @@
                 "fused": 0,
                 "permutation": 0,
                 "reduction": 0,
-                "mask": 0,
+                "mask": 1,
                 "vector_to_scalar": 0
               },
               "scalar_to_vector": {
@@ -215,12 +215,12 @@
               "load": {
                 "load": 40,
                 "store": 0,
-                "int_arith": 1,
+                "int_arith": 0,
                 "fp_arith": 2520,
                 "fused": 0,
                 "permutation": 0,
                 "reduction": 0,
-                "mask": 0,
+                "mask": 1,
                 "scalar_to_vector": 0,
                 "vector_to_scalar": 0
               },
@@ -244,7 +244,7 @@
                 "fused": 0,
                 "permutation": 0,
                 "reduction": 0,
-                "mask": 1,
+                "mask": 0,
                 "scalar_to_vector": 0,
                 "vector_to_scalar": 0
               },
@@ -304,7 +304,7 @@
                 "fused": 0,
                 "permutation": 0,
                 "reduction": 0,
-                "mask": 0,
+                "mask": 1,
                 "scalar_to_vector": 1,
                 "vector_to_scalar": 0
               },
@@ -336,8 +336,8 @@
             "parallelism_available": {
               "2": 1.545743,
               "4": 2.365537,
-              "8": 3.821892,
-              "16": 6.373089
+              "8": 3.459187,
+              "16": 4.564520
             }
           }
         },
@@ -348,8 +348,8 @@
         "memory_addresses": {
         },
         "instructions_previous_version": {
-          "total": 53503870,
-          "scalar": 53476086,
+          "total": 53503871,
+          "scalar": 53476087,
           "vsetvl": 41,
           "vector": 27743,
           "sew": [
@@ -417,9 +417,9 @@
                     "vrf_bytes_written": 10240000
                   },
                   "mask_ops_scans": {
-                    "instr": 1,
-                    "vrf_bytes_read": 2048,
-                    "vrf_bytes_written": 0
+                    "instr": 2,
+                    "vrf_bytes_read": 4096,
+                    "vrf_bytes_written": 2048
                   },
                   "layout_conversions": {
                     "instr": 0,
@@ -1091,8 +1091,8 @@
             "parallelism_available": {
               "2": 1.545782,
               "4": 2.365537,
-              "8": 3.821892,
-              "16": 6.373089
+              "8": 3.459187,
+              "16": 4.564520
             }
           }
         },

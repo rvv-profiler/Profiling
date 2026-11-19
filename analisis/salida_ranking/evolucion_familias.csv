@@ -1,137 +1,137 @@
 tipo,seccion,familia,nombre,clave,tamano,n_aplicaciones,n_aplicaciones_presentes,prevalencia_pct,frecuencia_media_pct,frecuencia_mediana_pct
-familia,configuration_setting,configuration_setting,configuration setting,configuration_setting/configuration_setting,tiny,12,12,100.0000,17.7471,19.3396
-familia,configuration_setting,configuration_setting,configuration setting,configuration_setting/configuration_setting,small,12,12,100.0000,15.8139,15.7439
-familia,configuration_setting,configuration_setting,configuration setting,configuration_setting/configuration_setting,medium,12,12,100.0000,15.0693,16.8473
-familia,configuration_setting,configuration_setting,configuration setting,configuration_setting/configuration_setting,large,11,11,100.0000,15.7619,19.2865
-familia,vector_floating_point,compare,compare,vector_floating_point/compare,tiny,12,4,33.3333,0.4608,0.0000
-familia,vector_floating_point,compare,compare,vector_floating_point/compare,small,12,4,33.3333,1.4658,0.0000
-familia,vector_floating_point,compare,compare,vector_floating_point/compare,medium,12,4,33.3333,2.0345,0.0000
-familia,vector_floating_point,compare,compare,vector_floating_point/compare,large,11,3,27.2727,2.1478,0.0000
+familia,configuration_setting,configuration_setting,configuration setting,configuration_setting/configuration_setting,tiny,12,12,100.0000,17.7290,19.3396
+familia,configuration_setting,configuration_setting,configuration setting,configuration_setting/configuration_setting,small,12,12,100.0000,15.8716,16.0897
+familia,configuration_setting,configuration_setting,configuration setting,configuration_setting/configuration_setting,medium,12,12,100.0000,15.0724,16.8473
+familia,configuration_setting,configuration_setting,configuration setting,configuration_setting/configuration_setting,large,12,12,100.0000,14.7568,15.2425
+familia,vector_floating_point,compare,compare,vector_floating_point/compare,tiny,12,4,33.3333,0.4714,0.0000
+familia,vector_floating_point,compare,compare,vector_floating_point/compare,small,12,4,33.3333,1.4280,0.0000
+familia,vector_floating_point,compare,compare,vector_floating_point/compare,medium,12,4,33.3333,2.0313,0.0000
+familia,vector_floating_point,compare,compare,vector_floating_point/compare,large,12,4,33.3333,2.0721,0.0000
 familia,vector_floating_point,merge,merge,vector_floating_point/merge,tiny,12,3,25.0000,0.1478,0.0000
 familia,vector_floating_point,merge,merge,vector_floating_point/merge,small,12,3,25.0000,0.1485,0.0000
 familia,vector_floating_point,merge,merge,vector_floating_point/merge,medium,12,3,25.0000,0.1483,0.0000
-familia,vector_floating_point,merge,merge,vector_floating_point/merge,large,11,2,18.1818,0.0495,0.0000
+familia,vector_floating_point,merge,merge,vector_floating_point/merge,large,12,3,25.0000,0.1483,0.0000
 familia,vector_floating_point,min_max,min max,vector_floating_point/min_max,tiny,12,4,33.3333,0.3765,0.0000
-familia,vector_floating_point,min_max,min max,vector_floating_point/min_max,small,12,4,33.3333,0.3806,0.0000
-familia,vector_floating_point,min_max,min max,vector_floating_point/min_max,medium,12,4,33.3333,0.3787,0.0000
-familia,vector_floating_point,min_max,min max,vector_floating_point/min_max,large,11,3,27.2727,0.1880,0.0000
-familia,vector_floating_point,move,move,vector_floating_point/move,tiny,12,6,50.0000,3.2792,0.1499
-familia,vector_floating_point,move,move,vector_floating_point/move,small,12,6,50.0000,4.3280,0.0360
-familia,vector_floating_point,move,move,vector_floating_point/move,medium,12,6,50.0000,4.8506,0.0179
-familia,vector_floating_point,move,move,vector_floating_point/move,large,11,5,45.4545,4.2436,0.0000
+familia,vector_floating_point,min_max,min max,vector_floating_point/min_max,small,12,4,33.3333,0.3808,0.0000
+familia,vector_floating_point,min_max,min max,vector_floating_point/min_max,medium,12,4,33.3333,0.3788,0.0000
+familia,vector_floating_point,min_max,min max,vector_floating_point/min_max,large,12,4,33.3333,0.3781,0.0000
+familia,vector_floating_point,move,move,vector_floating_point/move,tiny,12,6,50.0000,3.2898,0.1499
+familia,vector_floating_point,move,move,vector_floating_point/move,small,12,6,50.0000,4.2916,0.0360
+familia,vector_floating_point,move,move,vector_floating_point/move,medium,12,6,50.0000,4.8479,0.0179
+familia,vector_floating_point,move,move,vector_floating_point/move,large,12,6,50.0000,4.9191,0.0179
 familia,vector_floating_point,sign_injection,sign injection,vector_floating_point/sign_injection,tiny,12,5,41.6667,0.7389,0.0000
-familia,vector_floating_point,sign_injection,sign injection,vector_floating_point/sign_injection,small,12,5,41.6667,0.7059,0.0000
-familia,vector_floating_point,sign_injection,sign injection,vector_floating_point/sign_injection,medium,12,5,41.6667,0.7427,0.0000
-familia,vector_floating_point,sign_injection,sign injection,vector_floating_point/sign_injection,large,11,4,36.3636,0.7053,0.0000
+familia,vector_floating_point,sign_injection,sign injection,vector_floating_point/sign_injection,small,12,5,41.6667,0.7063,0.0000
+familia,vector_floating_point,sign_injection,sign injection,vector_floating_point/sign_injection,medium,12,5,41.6667,0.7429,0.0000
+familia,vector_floating_point,sign_injection,sign injection,vector_floating_point/sign_injection,large,12,5,41.6667,0.7493,0.0000
 familia,vector_floating_point,single_width_add_subtract,single width add subtract,vector_floating_point/single_width_add_subtract,tiny,12,8,66.6667,7.9100,4.2221
-familia,vector_floating_point,single_width_add_subtract,single width add subtract,vector_floating_point/single_width_add_subtract,small,12,8,66.6667,8.0501,3.9867
-familia,vector_floating_point,single_width_add_subtract,single width add subtract,vector_floating_point/single_width_add_subtract,medium,12,8,66.6667,7.9614,4.2286
-familia,vector_floating_point,single_width_add_subtract,single width add subtract,vector_floating_point/single_width_add_subtract,large,11,7,63.6364,7.7667,2.7422
+familia,vector_floating_point,single_width_add_subtract,single width add subtract,vector_floating_point/single_width_add_subtract,small,12,8,66.6667,8.0539,3.9867
+familia,vector_floating_point,single_width_add_subtract,single width add subtract,vector_floating_point/single_width_add_subtract,medium,12,8,66.6667,7.9628,4.2286
+familia,vector_floating_point,single_width_add_subtract,single width add subtract,vector_floating_point/single_width_add_subtract,large,12,8,66.6667,8.0451,4.2753
 familia,vector_floating_point,single_width_fused_multiply_add,single width fused multiply add,vector_floating_point/single_width_fused_multiply_add,tiny,12,9,75.0000,7.2131,7.8083
-familia,vector_floating_point,single_width_fused_multiply_add,single width fused multiply add,vector_floating_point/single_width_fused_multiply_add,small,12,9,75.0000,7.3081,8.1750
-familia,vector_floating_point,single_width_fused_multiply_add,single width fused multiply add,vector_floating_point/single_width_fused_multiply_add,medium,12,9,75.0000,7.2529,7.9414
-familia,vector_floating_point,single_width_fused_multiply_add,single width fused multiply add,vector_floating_point/single_width_fused_multiply_add,large,11,8,72.7273,6.8923,7.6923
-familia,vector_floating_point,single_width_multiply_divide,single width multiply divide,vector_floating_point/single_width_multiply_divide,tiny,12,6,50.0000,4.8929,0.0476
-familia,vector_floating_point,single_width_multiply_divide,single width multiply divide,vector_floating_point/single_width_multiply_divide,small,12,6,50.0000,5.0926,0.4531
-familia,vector_floating_point,single_width_multiply_divide,single width multiply divide,vector_floating_point/single_width_multiply_divide,medium,12,6,50.0000,4.9189,0.1980
-familia,vector_floating_point,single_width_multiply_divide,single width multiply divide,vector_floating_point/single_width_multiply_divide,large,11,5,45.4545,4.3518,0.0000
+familia,vector_floating_point,single_width_fused_multiply_add,single width fused multiply add,vector_floating_point/single_width_fused_multiply_add,small,12,9,75.0000,7.3098,8.1750
+familia,vector_floating_point,single_width_fused_multiply_add,single width fused multiply add,vector_floating_point/single_width_fused_multiply_add,medium,12,9,75.0000,7.2535,7.9414
+familia,vector_floating_point,single_width_fused_multiply_add,single width fused multiply add,vector_floating_point/single_width_fused_multiply_add,large,12,9,75.0000,7.6552,8.3039
+familia,vector_floating_point,single_width_multiply_divide,single width multiply divide,vector_floating_point/single_width_multiply_divide,tiny,12,6,50.0000,4.8928,0.0473
+familia,vector_floating_point,single_width_multiply_divide,single width multiply divide,vector_floating_point/single_width_multiply_divide,small,12,6,50.0000,5.0972,0.4804
+familia,vector_floating_point,single_width_multiply_divide,single width multiply divide,vector_floating_point/single_width_multiply_divide,medium,12,6,50.0000,4.9206,0.2080
+familia,vector_floating_point,single_width_multiply_divide,single width multiply divide,vector_floating_point/single_width_multiply_divide,large,12,6,50.0000,5.0177,0.1136
 familia,vector_floating_point,single_width_type_convert,single width type convert,vector_floating_point/single_width_type_convert,tiny,12,5,41.6667,1.0348,0.0000
-familia,vector_floating_point,single_width_type_convert,single width type convert,vector_floating_point/single_width_type_convert,small,12,5,41.6667,1.0060,0.0000
-familia,vector_floating_point,single_width_type_convert,single width type convert,vector_floating_point/single_width_type_convert,medium,12,5,41.6667,1.0408,0.0000
-familia,vector_floating_point,single_width_type_convert,single width type convert,vector_floating_point/single_width_type_convert,large,11,4,36.3636,0.8052,0.0000
+familia,vector_floating_point,single_width_type_convert,single width type convert,vector_floating_point/single_width_type_convert,small,12,5,41.6667,1.0065,0.0000
+familia,vector_floating_point,single_width_type_convert,single width type convert,vector_floating_point/single_width_type_convert,medium,12,5,41.6667,1.0410,0.0000
+familia,vector_floating_point,single_width_type_convert,single width type convert,vector_floating_point/single_width_type_convert,large,12,5,41.6667,1.0467,0.0000
 familia,vector_floating_point,square_root,square root,vector_floating_point/square_root,tiny,12,3,25.0000,0.1731,0.0000
-familia,vector_floating_point,square_root,square root,vector_floating_point/square_root,small,12,3,25.0000,0.1912,0.0000
-familia,vector_floating_point,square_root,square root,vector_floating_point/square_root,medium,12,3,25.0000,0.1730,0.0000
-familia,vector_floating_point,square_root,square root,vector_floating_point/square_root,large,11,3,27.2727,0.2040,0.0000
+familia,vector_floating_point,square_root,square root,vector_floating_point/square_root,small,12,3,25.0000,0.1914,0.0000
+familia,vector_floating_point,square_root,square root,vector_floating_point/square_root,medium,12,3,25.0000,0.1731,0.0000
+familia,vector_floating_point,square_root,square root,vector_floating_point/square_root,large,12,3,25.0000,0.1870,0.0000
 familia,vector_floating_point,widening_type_convert,widening type convert,vector_floating_point/widening_type_convert,tiny,12,1,8.3333,0.0007,0.0000
-familia,vector_floating_point,widening_type_convert,widening type convert,vector_floating_point/widening_type_convert,small,12,1,8.3333,0.0063,0.0000
-familia,vector_floating_point,widening_type_convert,widening type convert,vector_floating_point/widening_type_convert,medium,12,1,8.3333,0.0027,0.0000
-familia,vector_floating_point,widening_type_convert,widening type convert,vector_floating_point/widening_type_convert,large,11,1,9.0909,0.0017,0.0000
+familia,vector_floating_point,widening_type_convert,widening type convert,vector_floating_point/widening_type_convert,small,12,1,8.3333,0.0067,0.0000
+familia,vector_floating_point,widening_type_convert,widening type convert,vector_floating_point/widening_type_convert,medium,12,1,8.3333,0.0029,0.0000
+familia,vector_floating_point,widening_type_convert,widening type convert,vector_floating_point/widening_type_convert,large,12,1,8.3333,0.0016,0.0000
 familia,vector_integer_arithmetic,bitwise_logical,bitwise logical,vector_integer_arithmetic/bitwise_logical,tiny,12,3,25.0000,0.1623,0.0000
-familia,vector_integer_arithmetic,bitwise_logical,bitwise logical,vector_integer_arithmetic/bitwise_logical,small,12,3,25.0000,0.1934,0.0000
-familia,vector_integer_arithmetic,bitwise_logical,bitwise logical,vector_integer_arithmetic/bitwise_logical,medium,12,3,25.0000,0.1740,0.0000
-familia,vector_integer_arithmetic,bitwise_logical,bitwise logical,vector_integer_arithmetic/bitwise_logical,large,11,3,27.2727,0.1831,0.0000
+familia,vector_integer_arithmetic,bitwise_logical,bitwise logical,vector_integer_arithmetic/bitwise_logical,small,12,3,25.0000,0.1954,0.0000
+familia,vector_integer_arithmetic,bitwise_logical,bitwise logical,vector_integer_arithmetic/bitwise_logical,medium,12,3,25.0000,0.1748,0.0000
+familia,vector_integer_arithmetic,bitwise_logical,bitwise logical,vector_integer_arithmetic/bitwise_logical,large,12,3,25.0000,0.1677,0.0000
 familia,vector_integer_arithmetic,integer_compare,integer compare,vector_integer_arithmetic/integer_compare,tiny,12,7,58.3333,0.0622,0.0067
-familia,vector_integer_arithmetic,integer_compare,integer compare,vector_integer_arithmetic/integer_compare,small,12,7,58.3333,0.0475,0.0001
-familia,vector_integer_arithmetic,integer_compare,integer compare,vector_integer_arithmetic/integer_compare,medium,12,7,58.3333,0.0451,0.0000
-familia,vector_integer_arithmetic,integer_compare,integer compare,vector_integer_arithmetic/integer_compare,large,11,6,54.5455,0.0485,0.0000
+familia,vector_integer_arithmetic,integer_compare,integer compare,vector_integer_arithmetic/integer_compare,small,12,7,58.3333,0.0477,0.0001
+familia,vector_integer_arithmetic,integer_compare,integer compare,vector_integer_arithmetic/integer_compare,medium,12,7,58.3333,0.0452,0.0000
+familia,vector_integer_arithmetic,integer_compare,integer compare,vector_integer_arithmetic/integer_compare,large,12,7,58.3333,0.0444,0.0000
 familia,vector_integer_arithmetic,integer_divide,integer divide,vector_integer_arithmetic/integer_divide,tiny,12,2,16.6667,0.0365,0.0000
-familia,vector_integer_arithmetic,integer_divide,integer divide,vector_integer_arithmetic/integer_divide,small,12,2,16.6667,0.0422,0.0000
-familia,vector_integer_arithmetic,integer_divide,integer divide,vector_integer_arithmetic/integer_divide,medium,12,2,16.6667,0.0387,0.0000
-familia,vector_integer_arithmetic,integer_divide,integer divide,vector_integer_arithmetic/integer_divide,large,11,2,18.1818,0.0410,0.0000
-familia,vector_integer_arithmetic,integer_merge,integer merge,vector_integer_arithmetic/integer_merge,tiny,12,4,33.3333,0.6947,0.0000
-familia,vector_integer_arithmetic,integer_merge,integer merge,vector_integer_arithmetic/integer_merge,small,12,4,33.3333,0.6403,0.0000
-familia,vector_integer_arithmetic,integer_merge,integer merge,vector_integer_arithmetic/integer_merge,medium,12,4,33.3333,0.6513,0.0000
-familia,vector_integer_arithmetic,integer_merge,integer merge,vector_integer_arithmetic/integer_merge,large,11,4,36.3636,0.6998,0.0000
+familia,vector_integer_arithmetic,integer_divide,integer divide,vector_integer_arithmetic/integer_divide,small,12,2,16.6667,0.0425,0.0000
+familia,vector_integer_arithmetic,integer_divide,integer divide,vector_integer_arithmetic/integer_divide,medium,12,2,16.6667,0.0388,0.0000
+familia,vector_integer_arithmetic,integer_divide,integer divide,vector_integer_arithmetic/integer_divide,large,12,2,16.6667,0.0375,0.0000
+familia,vector_integer_arithmetic,integer_merge,integer merge,vector_integer_arithmetic/integer_merge,tiny,12,4,33.3333,0.6951,0.0000
+familia,vector_integer_arithmetic,integer_merge,integer merge,vector_integer_arithmetic/integer_merge,small,12,4,33.3333,0.6410,0.0000
+familia,vector_integer_arithmetic,integer_merge,integer merge,vector_integer_arithmetic/integer_merge,medium,12,4,33.3333,0.6517,0.0000
+familia,vector_integer_arithmetic,integer_merge,integer merge,vector_integer_arithmetic/integer_merge,large,12,4,33.3333,0.6414,0.0000
 familia,vector_integer_arithmetic,integer_min_max,integer min max,vector_integer_arithmetic/integer_min_max,tiny,12,1,8.3333,1.8519,0.0000
 familia,vector_integer_arithmetic,integer_min_max,integer min max,vector_integer_arithmetic/integer_min_max,small,12,1,8.3333,1.8519,0.0000
 familia,vector_integer_arithmetic,integer_min_max,integer min max,vector_integer_arithmetic/integer_min_max,medium,12,1,8.3333,1.8519,0.0000
-familia,vector_integer_arithmetic,integer_min_max,integer min max,vector_integer_arithmetic/integer_min_max,large,11,1,9.0909,2.0202,0.0000
-familia,vector_integer_arithmetic,integer_move,integer move,vector_integer_arithmetic/integer_move,tiny,12,9,75.0000,3.7336,1.0313
-familia,vector_integer_arithmetic,integer_move,integer move,vector_integer_arithmetic/integer_move,small,12,9,75.0000,4.4462,1.3352
-familia,vector_integer_arithmetic,integer_move,integer move,vector_integer_arithmetic/integer_move,medium,12,9,75.0000,5.2012,1.3361
-familia,vector_integer_arithmetic,integer_move,integer move,vector_integer_arithmetic/integer_move,large,11,8,72.7273,5.4223,1.4376
+familia,vector_integer_arithmetic,integer_min_max,integer min max,vector_integer_arithmetic/integer_min_max,large,12,1,8.3333,1.8519,0.0000
+familia,vector_integer_arithmetic,integer_move,integer move,vector_integer_arithmetic/integer_move,tiny,12,9,75.0000,3.7442,1.0313
+familia,vector_integer_arithmetic,integer_move,integer move,vector_integer_arithmetic/integer_move,small,12,9,75.0000,4.4097,1.3352
+familia,vector_integer_arithmetic,integer_move,integer move,vector_integer_arithmetic/integer_move,medium,12,9,75.0000,5.1985,1.3361
+familia,vector_integer_arithmetic,integer_move,integer move,vector_integer_arithmetic/integer_move,large,12,9,75.0000,5.0737,1.3364
 familia,vector_integer_arithmetic,single_width_add_subtract,single width add subtract,vector_integer_arithmetic/single_width_add_subtract,tiny,12,6,50.0000,1.7375,0.0099
-familia,vector_integer_arithmetic,single_width_add_subtract,single width add subtract,vector_integer_arithmetic/single_width_add_subtract,small,12,6,50.0000,1.7130,0.0944
-familia,vector_integer_arithmetic,single_width_add_subtract,single width add subtract,vector_integer_arithmetic/single_width_add_subtract,medium,12,6,50.0000,1.7446,0.0412
-familia,vector_integer_arithmetic,single_width_add_subtract,single width add subtract,vector_integer_arithmetic/single_width_add_subtract,large,11,5,45.4545,1.7964,0.0000
+familia,vector_integer_arithmetic,single_width_add_subtract,single width add subtract,vector_integer_arithmetic/single_width_add_subtract,small,12,6,50.0000,1.7140,0.1001
+familia,vector_integer_arithmetic,single_width_add_subtract,single width add subtract,vector_integer_arithmetic/single_width_add_subtract,medium,12,6,50.0000,1.7450,0.0433
+familia,vector_integer_arithmetic,single_width_add_subtract,single width add subtract,vector_integer_arithmetic/single_width_add_subtract,large,12,6,50.0000,1.7495,0.0237
 familia,vector_integer_arithmetic,single_width_multiply,single width multiply,vector_integer_arithmetic/single_width_multiply,tiny,12,2,16.6667,0.1082,0.0000
-familia,vector_integer_arithmetic,single_width_multiply,single width multiply,vector_integer_arithmetic/single_width_multiply,small,12,2,16.6667,0.1139,0.0000
-familia,vector_integer_arithmetic,single_width_multiply,single width multiply,vector_integer_arithmetic/single_width_multiply,medium,12,2,16.6667,0.1105,0.0000
-familia,vector_integer_arithmetic,single_width_multiply,single width multiply,vector_integer_arithmetic/single_width_multiply,large,11,2,18.1818,0.1194,0.0000
+familia,vector_integer_arithmetic,single_width_multiply,single width multiply,vector_integer_arithmetic/single_width_multiply,small,12,2,16.6667,0.1143,0.0000
+familia,vector_integer_arithmetic,single_width_multiply,single width multiply,vector_integer_arithmetic/single_width_multiply,medium,12,2,16.6667,0.1107,0.0000
+familia,vector_integer_arithmetic,single_width_multiply,single width multiply,vector_integer_arithmetic/single_width_multiply,large,12,2,16.6667,0.1094,0.0000
 familia,vector_integer_arithmetic,single_width_shift,single width shift,vector_integer_arithmetic/single_width_shift,tiny,12,5,41.6667,0.8689,0.0000
-familia,vector_integer_arithmetic,single_width_shift,single width shift,vector_integer_arithmetic/single_width_shift,small,12,5,41.6667,0.8751,0.0000
-familia,vector_integer_arithmetic,single_width_shift,single width shift,vector_integer_arithmetic/single_width_shift,medium,12,5,41.6667,0.8716,0.0000
-familia,vector_integer_arithmetic,single_width_shift,single width shift,vector_integer_arithmetic/single_width_shift,large,11,4,36.3636,0.8373,0.0000
+familia,vector_integer_arithmetic,single_width_shift,single width shift,vector_integer_arithmetic/single_width_shift,small,12,5,41.6667,0.8755,0.0000
+familia,vector_integer_arithmetic,single_width_shift,single width shift,vector_integer_arithmetic/single_width_shift,medium,12,5,41.6667,0.8717,0.0000
+familia,vector_integer_arithmetic,single_width_shift,single width shift,vector_integer_arithmetic/single_width_shift,large,12,5,41.6667,0.8704,0.0000
 familia,vector_loads_and_stores,fault_only_first,fault only first,vector_loads_and_stores/fault_only_first,tiny,12,6,50.0000,0.0184,0.0020
 familia,vector_loads_and_stores,fault_only_first,fault only first,vector_loads_and_stores/fault_only_first,small,12,6,50.0000,0.0008,0.0000
 familia,vector_loads_and_stores,fault_only_first,fault only first,vector_loads_and_stores/fault_only_first,medium,12,6,50.0000,0.0002,0.0000
-familia,vector_loads_and_stores,fault_only_first,fault only first,vector_loads_and_stores/fault_only_first,large,11,5,45.4545,0.0001,0.0000
+familia,vector_loads_and_stores,fault_only_first,fault only first,vector_loads_and_stores/fault_only_first,large,12,6,50.0000,0.0001,0.0000
 familia,vector_loads_and_stores,indexed,indexed,vector_loads_and_stores/indexed,tiny,12,2,16.6667,1.1162,0.0000
 familia,vector_loads_and_stores,indexed,indexed,vector_loads_and_stores/indexed,small,12,2,16.6667,1.0770,0.0000
 familia,vector_loads_and_stores,indexed,indexed,vector_loads_and_stores/indexed,medium,12,2,16.6667,1.1173,0.0000
-familia,vector_loads_and_stores,indexed,indexed,vector_loads_and_stores/indexed,large,11,2,18.1818,1.2273,0.0000
+familia,vector_loads_and_stores,indexed,indexed,vector_loads_and_stores/indexed,large,12,2,16.6667,1.1251,0.0000
 familia,vector_loads_and_stores,strided,strided,vector_loads_and_stores/strided,tiny,12,2,16.6667,1.4507,0.0000
 familia,vector_loads_and_stores,strided,strided,vector_loads_and_stores/strided,small,12,2,16.6667,1.4532,0.0000
 familia,vector_loads_and_stores,strided,strided,vector_loads_and_stores/strided,medium,12,2,16.6667,1.4532,0.0000
-familia,vector_loads_and_stores,strided,strided,vector_loads_and_stores/strided,large,11,1,9.0909,1.5152,0.0000
-familia,vector_loads_and_stores,unit_stride,unit stride,vector_loads_and_stores/unit_stride,tiny,12,12,100.0000,24.2257,16.8067
-familia,vector_loads_and_stores,unit_stride,unit stride,vector_loads_and_stores/unit_stride,small,12,12,100.0000,21.1745,18.2493
-familia,vector_loads_and_stores,unit_stride,unit stride,vector_loads_and_stores/unit_stride,medium,12,12,100.0000,18.9924,15.1330
-familia,vector_loads_and_stores,unit_stride,unit stride,vector_loads_and_stores/unit_stride,large,11,11,100.0000,20.9487,16.6667
+familia,vector_loads_and_stores,strided,strided,vector_loads_and_stores/strided,large,12,2,16.6667,1.8004,0.0000
+familia,vector_loads_and_stores,unit_stride,unit stride,vector_loads_and_stores/unit_stride,tiny,12,12,100.0000,24.1894,16.8067
+familia,vector_loads_and_stores,unit_stride,unit stride,vector_loads_and_stores/unit_stride,small,12,12,100.0000,21.2871,18.2493
+familia,vector_loads_and_stores,unit_stride,unit stride,vector_loads_and_stores/unit_stride,medium,12,12,100.0000,18.9978,15.1330
+familia,vector_loads_and_stores,unit_stride,unit stride,vector_loads_and_stores/unit_stride,large,12,12,100.0000,19.3055,16.0256
 familia,vector_loads_and_stores,whole_register,whole register,vector_loads_and_stores/whole_register,tiny,12,3,25.0000,3.9798,0.0000
 familia,vector_loads_and_stores,whole_register,whole register,vector_loads_and_stores/whole_register,small,12,3,25.0000,3.9874,0.0000
 familia,vector_loads_and_stores,whole_register,whole register,vector_loads_and_stores/whole_register,medium,12,3,25.0000,3.9792,0.0000
-familia,vector_loads_and_stores,whole_register,whole register,vector_loads_and_stores/whole_register,large,11,3,27.2727,4.3489,0.0000
-familia,vector_mask,logical,logical,vector_mask/logical,tiny,12,4,33.3333,0.0384,0.0000
-familia,vector_mask,logical,logical,vector_mask/logical,small,12,4,33.3333,1.0325,0.0000
-familia,vector_mask,logical,logical,vector_mask/logical,medium,12,4,33.3333,1.6029,0.0000
-familia,vector_mask,logical,logical,vector_mask/logical,large,11,3,27.2727,1.7897,0.0000
-familia,vector_mask,vcpop,vcpop,vector_mask/vcpop,tiny,12,2,16.6667,0.0003,0.0000
-familia,vector_mask,vcpop,vcpop,vector_mask/vcpop,small,12,2,16.6667,0.0028,0.0000
-familia,vector_mask,vcpop,vcpop,vector_mask/vcpop,medium,12,2,16.6667,0.0014,0.0000
-familia,vector_mask,vcpop,vcpop,vector_mask/vcpop,large,11,2,18.1818,0.0009,0.0000
-familia,vector_mask,vfirst,vfirst,vector_mask/vfirst,tiny,12,6,50.0000,0.0419,0.0020
-familia,vector_mask,vfirst,vfirst,vector_mask/vfirst,small,12,6,50.0000,1.0301,0.0000
-familia,vector_mask,vfirst,vfirst,vector_mask/vfirst,medium,12,6,50.0000,1.6016,0.0000
-familia,vector_mask,vfirst,vfirst,vector_mask/vfirst,large,11,5,45.4545,1.7889,0.0000
+familia,vector_loads_and_stores,whole_register,whole register,vector_loads_and_stores/whole_register,large,12,3,25.0000,3.9865,0.0000
+familia,vector_mask,logical,logical,vector_mask/logical,tiny,12,4,33.3333,0.0495,0.0000
+familia,vector_mask,logical,logical,vector_mask/logical,small,12,4,33.3333,0.9942,0.0000
+familia,vector_mask,logical,logical,vector_mask/logical,medium,12,4,33.3333,1.5997,0.0000
+familia,vector_mask,logical,logical,vector_mask/logical,large,12,4,33.3333,1.6410,0.0000
+familia,vector_mask,vcpop,vcpop,vector_mask/vcpop,tiny,12,2,16.6667,0.0008,0.0000
+familia,vector_mask,vcpop,vcpop,vector_mask/vcpop,small,12,2,16.6667,0.0027,0.0000
+familia,vector_mask,vcpop,vcpop,vector_mask/vcpop,medium,12,2,16.6667,0.0015,0.0000
+familia,vector_mask,vcpop,vcpop,vector_mask/vcpop,large,12,2,16.6667,0.0008,0.0000
+familia,vector_mask,vfirst,vfirst,vector_mask/vfirst,tiny,12,6,50.0000,0.0526,0.0020
+familia,vector_mask,vfirst,vfirst,vector_mask/vfirst,small,12,6,50.0000,0.9919,0.0000
+familia,vector_mask,vfirst,vfirst,vector_mask/vfirst,medium,12,6,50.0000,1.5983,0.0000
+familia,vector_mask,vfirst,vfirst,vector_mask/vfirst,large,12,6,50.0000,1.6402,0.0000
 familia,vector_mask,vmsbf,vmsbf,vector_mask/vmsbf,tiny,12,1,8.3333,0.0000,0.0000
 familia,vector_mask,vmsbf,vmsbf,vector_mask/vmsbf,small,12,1,8.3333,0.0000,0.0000
 familia,vector_mask,vmsbf,vmsbf,vector_mask/vmsbf,medium,12,1,8.3333,0.0000,0.0000
-familia,vector_mask,vmsbf,vmsbf,vector_mask/vmsbf,large,11,1,9.0909,0.0000,0.0000
+familia,vector_mask,vmsbf,vmsbf,vector_mask/vmsbf,large,12,1,8.3333,0.0000,0.0000
 familia,vector_permutation,floating_point_scalar_move,floating point scalar move,vector_permutation/floating_point_scalar_move,tiny,12,6,50.0000,3.7358,0.0143
 familia,vector_permutation,floating_point_scalar_move,floating point scalar move,vector_permutation/floating_point_scalar_move,small,12,6,50.0000,3.7017,0.0144
 familia,vector_permutation,floating_point_scalar_move,floating point scalar move,vector_permutation/floating_point_scalar_move,medium,12,6,50.0000,3.7419,0.0144
-familia,vector_permutation,floating_point_scalar_move,floating point scalar move,vector_permutation/floating_point_scalar_move,large,11,5,45.4545,2.8139,0.0000
+familia,vector_permutation,floating_point_scalar_move,floating point scalar move,vector_permutation/floating_point_scalar_move,large,12,6,50.0000,3.4024,0.0144
 familia,vector_permutation,slide,slide,vector_permutation/slide,tiny,12,2,16.6667,3.3511,0.0000
 familia,vector_permutation,slide,slide,vector_permutation/slide,small,12,2,16.6667,3.3636,0.0000
 familia,vector_permutation,slide,slide,vector_permutation/slide,medium,12,2,16.6667,3.3654,0.0000
-familia,vector_permutation,slide,slide,vector_permutation/slide,large,11,2,18.1818,3.6713,0.0000
+familia,vector_permutation,slide,slide,vector_permutation/slide,large,12,2,16.6667,3.3654,0.0000
 familia,vector_permutation,whole_register_move,whole register move,vector_permutation/whole_register_move,tiny,12,8,66.6667,5.4842,2.8013
-familia,vector_permutation,whole_register_move,whole register move,vector_permutation/whole_register_move,small,12,8,66.6667,5.4657,2.8020
-familia,vector_permutation,whole_register_move,whole register move,vector_permutation/whole_register_move,medium,12,8,66.6667,5.5514,2.8024
-familia,vector_permutation,whole_register_move,whole register move,vector_permutation/whole_register_move,large,11,7,63.6364,4.7955,2.1024
+familia,vector_permutation,whole_register_move,whole register move,vector_permutation/whole_register_move,small,12,8,66.6667,5.4660,2.8020
+familia,vector_permutation,whole_register_move,whole register move,vector_permutation/whole_register_move,medium,12,8,66.6667,5.5515,2.8024
+familia,vector_permutation,whole_register_move,whole register move,vector_permutation/whole_register_move,large,12,8,66.6667,5.2189,2.8026
 familia,vector_reduction,single_width_floating_point,single width floating point,vector_reduction/single_width_floating_point,tiny,12,6,50.0000,3.3268,0.0143
 familia,vector_reduction,single_width_floating_point,single width floating point,vector_reduction/single_width_floating_point,small,12,6,50.0000,3.2902,0.0144
 familia,vector_reduction,single_width_floating_point,single width floating point,vector_reduction/single_width_floating_point,medium,12,6,50.0000,3.3303,0.0144
-familia,vector_reduction,single_width_floating_point,single width floating point,vector_reduction/single_width_floating_point,large,11,5,45.4545,2.8139,0.0000
+familia,vector_reduction,single_width_floating_point,single width floating point,vector_reduction/single_width_floating_point,large,12,6,50.0000,2.9909,0.0144

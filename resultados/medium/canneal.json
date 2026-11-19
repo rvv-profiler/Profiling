@@ -16,8 +16,8 @@
       "parent": null,
       "counters": {
         "moved_bytes": {
-          "total": 6425080157,
-          "scalar": 5958797767,
+          "total": 6425079162,
+          "scalar": 5958796772,
           "vector": 466282390
         },
         "flops": {
@@ -44,33 +44,33 @@
             "war": 0
           },
           "vector": {
-            "total": 99770280,
+            "total": 102317789,
             "raw": {
-              "count": 38603283,
-              "avg_dist": 4.072385,
+              "count": 40301623,
+              "avg_dist": 4.090405,
               "histogram": {
                 "1": 9646448,
                 "2": 19663309,
-                "3": 0,
+                "3": 849170,
                 "4": 215251,
-                "5-8": 1901756,
+                "5-8": 2750926,
                 "9-16": 6339185,
                 "17-32": 837334,
                 ">32": 0
               },
               "cdf": {
-                "1": 0.249887,
-                "2": 0.759256,
-                "4": 0.764832,
-                "8": 0.814096,
-                "16": 0.978309,
+                "1": 0.239356,
+                "2": 0.727260,
+                "4": 0.753671,
+                "8": 0.821930,
+                "16": 0.979223,
                 "32": 1,
                 "64": 1
               },
               "percentiles": {
                 "median": 2,
-                "p90": 12.661880,
-                "p99": 25.084608
+                "p90": 12.474342,
+                "p99": 24.780368
               }
             },
             "waw": {
@@ -102,8 +102,8 @@
               }
             },
             "war": {
-              "count": 30158911,
-              "avg_dist": 11.447529,
+              "count": 31008080,
+              "avg_dist": 11.979165,
               "histogram": {
                 "1": 4778513,
                 "2": 6339185,
@@ -111,33 +111,33 @@
                 "4": 0,
                 "5-8": 2105173,
                 "9-16": 6746012,
-                "17-32": 9771361,
-                ">32": 418667
+                "17-32": 10201863,
+                ">32": 837334
               },
               "cdf": {
-                "1": 0.158444,
-                "2": 0.368637,
-                "4": 0.368637,
-                "8": 0.438440,
-                "16": 0.662122,
-                "32": 0.986118,
+                "1": 0.154105,
+                "2": 0.358542,
+                "4": 0.358542,
+                "8": 0.426433,
+                "16": 0.643990,
+                "32": 0.972996,
                 "64": 1
               },
               "percentiles": {
-                "median": 10.926485,
-                "p90": 28.013006,
-                "p99": 41.668977
+                "median": 11.367055,
+                "p90": 28.671970,
+                "p99": 52.520107
               }
             },
             "class_pairs": {
               "load": {
                 "store": 2242839,
-                "int_arith": 2535675,
+                "int_arith": 4234014,
                 "fp_arith": 0,
                 "fused": 0,
                 "permutation": 0,
                 "reduction": 0,
-                "mask": 0,
+                "mask": 1,
                 "vector_to_scalar": 0
               },
               "int_arith": {
@@ -147,7 +147,7 @@
                 "fused": 0,
                 "permutation": 1698340,
                 "reduction": 0,
-                "mask": 1,
+                "mask": 0,
                 "vector_to_scalar": 0
               },
               "fp_arith": {
@@ -197,7 +197,7 @@
                 "fused": 0,
                 "permutation": 0,
                 "reduction": 0,
-                "mask": 0,
+                "mask": 1,
                 "vector_to_scalar": 0
               },
               "scalar_to_vector": {
@@ -215,12 +215,12 @@
               "load": {
                 "load": 2535674,
                 "store": 2242839,
-                "int_arith": 1267838,
+                "int_arith": 1267837,
                 "fp_arith": 0,
                 "fused": 0,
                 "permutation": 0,
                 "reduction": 0,
-                "mask": 0,
+                "mask": 1,
                 "scalar_to_vector": 849170,
                 "vector_to_scalar": 0
               },
@@ -244,7 +244,7 @@
                 "fused": 0,
                 "permutation": 849170,
                 "reduction": 0,
-                "mask": 1,
+                "mask": 0,
                 "scalar_to_vector": 849170,
                 "vector_to_scalar": 0
               },
@@ -304,7 +304,7 @@
                 "fused": 0,
                 "permutation": 0,
                 "reduction": 0,
-                "mask": 0,
+                "mask": 1,
                 "scalar_to_vector": 0,
                 "vector_to_scalar": 0
               },
@@ -335,9 +335,9 @@
             },
             "parallelism_available": {
               "2": 1.730445,
-              "4": 2.470752,
-              "8": 3.874166,
-              "16": 6.362143
+              "4": 2.329042,
+              "8": 3.449033,
+              "16": 5.653589
             }
           }
         },
@@ -358,8 +358,8 @@
           }
         },
         "instructions_previous_version": {
-          "total": 3067586028,
-          "scalar": 3023217391,
+          "total": 3067585568,
+          "scalar": 3023216931,
           "vsetvl": 8582026,
           "vector": 35786611,
           "sew": [
@@ -427,9 +427,9 @@
                     "vrf_bytes_written": 10386120704
                   },
                   "mask_ops_scans": {
-                    "instr": 1,
-                    "vrf_bytes_read": 2048,
-                    "vrf_bytes_written": 0
+                    "instr": 2,
+                    "vrf_bytes_read": 4096,
+                    "vrf_bytes_written": 2048
                   },
                   "layout_conversions": {
                     "instr": 0,
@@ -801,8 +801,8 @@
       "parent": "GLOBAL_REGION",
       "counters": {
         "moved_bytes": {
-          "total": 4963168029,
-          "scalar": 4873285559,
+          "total": 4963167775,
+          "scalar": 4873285305,
           "vector": 89882470
         },
         "flops": {
@@ -917,12 +917,12 @@
             "class_pairs": {
               "load": {
                 "store": 2242839,
-                "int_arith": 1,
+                "int_arith": 0,
                 "fp_arith": 0,
                 "fused": 0,
                 "permutation": 0,
                 "reduction": 0,
-                "mask": 0,
+                "mask": 1,
                 "vector_to_scalar": 0
               },
               "int_arith": {
@@ -932,7 +932,7 @@
                 "fused": 0,
                 "permutation": 0,
                 "reduction": 0,
-                "mask": 1,
+                "mask": 0,
                 "vector_to_scalar": 0
               },
               "fp_arith": {
@@ -982,7 +982,7 @@
                 "fused": 0,
                 "permutation": 0,
                 "reduction": 0,
-                "mask": 0,
+                "mask": 1,
                 "vector_to_scalar": 0
               },
               "scalar_to_vector": {
@@ -1000,12 +1000,12 @@
               "load": {
                 "load": 0,
                 "store": 2242839,
-                "int_arith": 1,
+                "int_arith": 0,
                 "fp_arith": 0,
                 "fused": 0,
                 "permutation": 0,
                 "reduction": 0,
-                "mask": 0,
+                "mask": 1,
                 "scalar_to_vector": 0,
                 "vector_to_scalar": 0
               },
@@ -1029,7 +1029,7 @@
                 "fused": 0,
                 "permutation": 0,
                 "reduction": 0,
-                "mask": 1,
+                "mask": 0,
                 "scalar_to_vector": 0,
                 "vector_to_scalar": 0
               },
@@ -1089,7 +1089,7 @@
                 "fused": 0,
                 "permutation": 0,
                 "reduction": 0,
-                "mask": 0,
+                "mask": 1,
                 "scalar_to_vector": 0,
                 "vector_to_scalar": 0
               },
@@ -1133,8 +1133,8 @@
         "memory_addresses": {
         },
         "instructions_previous_version": {
-          "total": 2516734210,
-          "scalar": 2510005689,
+          "total": 2516734073,
+          "scalar": 2510005552,
           "vsetvl": 2242840,
           "vector": 4485681,
           "sew": [
@@ -1202,9 +1202,9 @@
                     "vrf_bytes_written": 0
                   },
                   "mask_ops_scans": {
-                    "instr": 1,
-                    "vrf_bytes_read": 2048,
-                    "vrf_bytes_written": 0
+                    "instr": 2,
+                    "vrf_bytes_read": 4096,
+                    "vrf_bytes_written": 2048
                   },
                   "layout_conversions": {
                     "instr": 0,
@@ -1536,8 +1536,8 @@
       "parent": "GLOBAL_REGION",
       "counters": {
         "moved_bytes": {
-          "total": 914205967,
-          "scalar": 537806047,
+          "total": 914205226,
+          "scalar": 537805306,
           "vector": 376399920
         },
         "flops": {
@@ -1564,33 +1564,33 @@
             "war": 0
           },
           "vector": {
-            "total": 93041760,
+            "total": 95589269,
             "raw": {
-              "count": 36360442,
-              "avg_dist": 4.261900,
+              "count": 38058782,
+              "avg_dist": 4.272525,
               "histogram": {
                 "1": 7403607,
                 "2": 19663309,
-                "3": 0,
+                "3": 849170,
                 "4": 215251,
-                "5-8": 1901756,
+                "5-8": 2750926,
                 "9-16": 6339185,
                 "17-32": 837334,
                 ">32": 0
               },
               "cdf": {
-                "1": 0.203617,
-                "2": 0.744406,
-                "4": 0.750326,
-                "8": 0.802628,
-                "16": 0.976971,
+                "1": 0.194531,
+                "2": 0.711187,
+                "4": 0.739155,
+                "8": 0.811436,
+                "16": 0.977999,
                 "32": 1,
                 "64": 1
               },
               "percentiles": {
                 "median": 2,
-                "p90": 12.909544,
-                "p99": 25.486391
+                "p90": 12.722006,
+                "p99": 25.182150
               }
             },
             "waw": {
@@ -1622,8 +1622,8 @@
               }
             },
             "war": {
-              "count": 27916072,
-              "avg_dist": 12.286907,
+              "count": 28765241,
+              "avg_dist": 12.835216,
               "histogram": {
                 "1": 2535674,
                 "2": 6339185,
@@ -1631,28 +1631,28 @@
                 "4": 0,
                 "5-8": 2105173,
                 "9-16": 6746012,
-                "17-32": 9771361,
-                ">32": 418667
+                "17-32": 10201863,
+                ">32": 837334
               },
               "cdf": {
-                "1": 0.090832,
-                "2": 0.317912,
-                "4": 0.317912,
-                "8": 0.393323,
-                "16": 0.634976,
-                "32": 0.985003,
+                "1": 0.088151,
+                "2": 0.308527,
+                "4": 0.308527,
+                "8": 0.381712,
+                "16": 0.616231,
+                "32": 0.970891,
                 "64": 1
               },
               "percentiles": {
-                "median": 12.090126,
-                "p90": 28.357303,
-                "p99": 43.329677
+                "median": 12.530696,
+                "p90": 29.001739,
+                "p99": 53.350457
               }
             },
             "class_pairs": {
               "load": {
                 "store": 0,
-                "int_arith": 2535674,
+                "int_arith": 4234014,
                 "fp_arith": 0,
                 "fused": 0,
                 "permutation": 0,
@@ -1855,9 +1855,9 @@
             },
             "parallelism_available": {
               "2": 1.763470,
-              "4": 2.466561,
-              "8": 3.784479,
-              "16": 6.055772
+              "4": 2.304542,
+              "8": 3.298422,
+              "16": 5.245677
             }
           }
         },
@@ -1878,8 +1878,8 @@
           }
         },
         "instructions_previous_version": {
-          "total": 340429798,
-          "scalar": 302789682,
+          "total": 340429446,
+          "scalar": 302789330,
           "vsetvl": 6339186,
           "vector": 31300930,
           "sew": [

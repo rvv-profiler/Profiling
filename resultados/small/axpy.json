@@ -348,8 +348,8 @@
         "memory_addresses": {
         },
         "instructions_previous_version": {
-          "total": 7530635,
-          "scalar": 7520395,
+          "total": 7530629,
+          "scalar": 7520389,
           "vsetvl": 2048,
           "vector": 8192,
           "sew": [

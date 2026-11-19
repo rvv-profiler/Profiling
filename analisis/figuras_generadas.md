@@ -52,4 +52,3 @@ Figuras en `analisis/salida_ranking/figuras/`:
 | `boxplot_frecuencia_top.png` | Distribución (cuartiles) de la frecuencia de las instrucciones top. |
 | `heatmap_presencia_top.png` | Presencia/ausencia de las instrucciones top por aplicación. |
 | `evolucion_tamano_frecuencia.png` | Evolución de la frecuencia con el tamaño del problema (RiVEC). |
-| `evolucion_tamano_prevalencia.png` | Evolución de la prevalencia con el tamaño del problema (RiVEC). |

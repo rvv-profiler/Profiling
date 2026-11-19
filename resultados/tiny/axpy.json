@@ -16,8 +16,8 @@
       "parent": null,
       "counters": {
         "moved_bytes": {
-          "total": 12893238,
-          "scalar": 6601782,
+          "total": 12893175,
+          "scalar": 6601719,
           "vector": 6291456
         },
         "flops": {
@@ -348,8 +348,8 @@
         "memory_addresses": {
         },
         "instructions_previous_version": {
-          "total": 3849332,
-          "scalar": 3844212,
+          "total": 3849298,
+          "scalar": 3844178,
           "vsetvl": 1024,
           "vector": 4096,
           "sew": [
