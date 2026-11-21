@@ -13,8 +13,3 @@
 	url = git@github.com:rvv-profiler/rvv-evaluation.git
 	branch = main
 	ignore = untracked
-[submodule "profiler"]
-	path = profiler
-	url = https://github.com/mihaibaja/profiler.git
-	branch = main
-	ignore = untracked
