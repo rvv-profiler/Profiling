@@ -1,16 +1,16 @@
 [submodule "rave-ext"]
 	path = rave-ext
-	url = https://github.com/mihaibaja/rave-ext.git
+	url = git@github.com:rvv-profiler/rave-ext.git
 	branch = main
 	ignore = untracked
 [submodule "RiVEC"]
 	path = RiVEC
-	url = https://github.com/mihaibaja/riscv-vectorized-benchmark-suite.git
+	url = git@github.com:rvv-profiler/riscv-vectorized-benchmark-suite.git
 	branch = master
 	ignore = untracked
 [submodule "rvv-evaluation"]
 	path = rvv-evaluation
-	url = https://github.com/mihaibaja/rvv-evaluation.git
+	url = git@github.com:rvv-profiler/rvv-evaluation.git
 	branch = main
 	ignore = untracked
 [submodule "profiler"]
