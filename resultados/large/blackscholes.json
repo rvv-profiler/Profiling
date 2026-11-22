@@ -1,5 +1,6 @@
 {
   "generator": "RAVE",
+  "schema_version": "2.0.1",
   "binary": "blackscholes_vector.exe",
   "vlen_bits": 16384,
   "trace_extended": true,
@@ -16,8 +17,8 @@
       "parent": null,
       "counters": {
         "moved_bytes": {
-          "total": 15214204505,
-          "scalar": 1464751705,
+          "total": 15214201582,
+          "scalar": 1464748782,
           "vector": 13749452800
         },
         "flops": {
@@ -27,6 +28,8 @@
         },
         "global_stats": {
           "avg_vl_elems": 1551.574144,
+          "avg_avl_bytes": 1881.548158,
+          "avg_rvl_bytes": 1888.490533,
           "avg_vl_bits": 15745.460076,
           "avg_lmul": 0.961027,
           "avg_occupancy": 1,
@@ -34,12 +37,20 @@
           "avg_vlmax_elems": 1506.798479,
           "tu_effective": 0,
           "ta_effective": 0,
-          "unique_vector_registers": 6
+          "unique_vector_registers": 6,
+          "vlen_scalability_iters": {
+            "4096": 11942400,
+            "8192": 6387200,
+            "16384": 3609600,
+            "32768": 3603200,
+            "65536": 3600000,
+            "131072": 3598400
+          }
         },
         "dependencies": {
           "scalar": {
-            "total": 2086400,
-            "raw": 2086400,
+            "total": 0,
+            "raw": 0,
             "waw": 0,
             "war": 0
           },
@@ -353,8 +364,8 @@
         "memory_addresses": {
         },
         "instructions_previous_version": {
-          "total": 877099576,
-          "scalar": 863096375,
+          "total": 877098876,
+          "scalar": 863095675,
           "vsetvl": 3904001,
           "vector": 10099200,
           "sew": [
@@ -382,7 +393,7 @@
                   "scalar_to_vector": 0,
                   "vector_to_scalar": 0,
                   "scalar_result": 0,
-                  "vsetvl_config": 0
+                  "vsetvl_config": 704002
                 },
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 0,
@@ -429,22 +440,22 @@
                   "layout_conversions": {
                     "instr": 6540800,
                     "vrf_bytes_read": 5478809600,
-                    "vrf_bytes_written": 12943360000
+                    "vrf_bytes_written": 7464550400
                   }
                 }
               },
               "policies": {
                 "policy_selection": {
                   "tu_instructions": 179200,
-                  "ta_instructions": 6886400,
+                  "ta_instructions": 4108800,
                   "mu_masked_instructions": 0,
                   "ma_masked_instructions": 0
                 },
                 "preservation_pressure": {
                   "tail_preserved_elements": 0,
                   "mask_preserved_elements": 0,
-                  "active_written_elements": 14116454400,
-                  "total_destination_elements": 13664256000
+                  "active_written_elements": 8585216000,
+                  "total_destination_elements": 8133017600
                 }
               }
             },
@@ -562,7 +573,7 @@
                   "scalar_to_vector": 716800,
                   "vector_to_scalar": 0,
                   "scalar_result": 0,
-                  "vsetvl_config": 0
+                  "vsetvl_config": 3199999
                 },
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 58982400,
@@ -616,15 +627,15 @@
               "policies": {
                 "policy_selection": {
                   "tu_instructions": 0,
-                  "ta_instructions": 3033600,
+                  "ta_instructions": 3020800,
                   "mu_masked_instructions": 0,
                   "ma_masked_instructions": 128000
                 },
                 "preservation_pressure": {
                   "tail_preserved_elements": 0,
                   "mask_preserved_elements": 0,
-                  "active_written_elements": 1511302600,
-                  "total_destination_elements": 1553203200
+                  "active_written_elements": 1504749000,
+                  "total_destination_elements": 1546649600
                 }
               }
             },
@@ -652,7 +663,7 @@
                   "scalar_to_vector": 0,
                   "vector_to_scalar": 0,
                   "scalar_result": 0,
-                  "vsetvl_config": 3904001
+                  "vsetvl_config": 0
                 },
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 0,
@@ -835,6 +846,8 @@
         },
         "global_stats": {
           "avg_vl_elems": 0,
+          "avg_avl_bytes": 0,
+          "avg_rvl_bytes": 0,
           "avg_vl_bits": 0,
           "avg_lmul": 0,
           "avg_occupancy": 0,
@@ -842,7 +855,15 @@
           "avg_vlmax_elems": 0,
           "tu_effective": 0,
           "ta_effective": 0,
-          "unique_vector_registers": 0
+          "unique_vector_registers": 0,
+          "vlen_scalability_iters": {
+            "4096": 0,
+            "8192": 0,
+            "16384": 0,
+            "32768": 0,
+            "65536": 0,
+            "131072": 0
+          }
         },
         "dependencies": {
           "scalar": {
@@ -1548,6 +1569,8 @@
         },
         "global_stats": {
           "avg_vl_elems": 1551.574144,
+          "avg_avl_bytes": 1881.548158,
+          "avg_rvl_bytes": 1888.490533,
           "avg_vl_bits": 15745.460076,
           "avg_lmul": 0.961027,
           "avg_occupancy": 1,
@@ -1555,12 +1578,20 @@
           "avg_vlmax_elems": 1506.798479,
           "tu_effective": 0,
           "ta_effective": 0,
-          "unique_vector_registers": 6
+          "unique_vector_registers": 6,
+          "vlen_scalability_iters": {
+            "4096": 11942400,
+            "8192": 6387200,
+            "16384": 3609600,
+            "32768": 3603200,
+            "65536": 3600000,
+            "131072": 3598400
+          }
         },
         "dependencies": {
           "scalar": {
-            "total": 2086400,
-            "raw": 2086400,
+            "total": 0,
+            "raw": 0,
             "waw": 0,
             "war": 0
           },
@@ -1903,7 +1934,7 @@
                   "scalar_to_vector": 0,
                   "vector_to_scalar": 0,
                   "scalar_result": 0,
-                  "vsetvl_config": 0
+                  "vsetvl_config": 704002
                 },
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 0,
@@ -1950,22 +1981,22 @@
                   "layout_conversions": {
                     "instr": 6540800,
                     "vrf_bytes_read": 5478809600,
-                    "vrf_bytes_written": 12943360000
+                    "vrf_bytes_written": 7464550400
                   }
                 }
               },
               "policies": {
                 "policy_selection": {
                   "tu_instructions": 179200,
-                  "ta_instructions": 6886400,
+                  "ta_instructions": 4108800,
                   "mu_masked_instructions": 0,
                   "ma_masked_instructions": 0
                 },
                 "preservation_pressure": {
                   "tail_preserved_elements": 0,
                   "mask_preserved_elements": 0,
-                  "active_written_elements": 14116454400,
-                  "total_destination_elements": 13664256000
+                  "active_written_elements": 8585216000,
+                  "total_destination_elements": 8133017600
                 }
               }
             },
@@ -2083,7 +2114,7 @@
                   "scalar_to_vector": 716800,
                   "vector_to_scalar": 0,
                   "scalar_result": 0,
-                  "vsetvl_config": 0
+                  "vsetvl_config": 3199999
                 },
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 58982400,
@@ -2137,15 +2168,15 @@
               "policies": {
                 "policy_selection": {
                   "tu_instructions": 0,
-                  "ta_instructions": 3033600,
+                  "ta_instructions": 3020800,
                   "mu_masked_instructions": 0,
                   "ma_masked_instructions": 128000
                 },
                 "preservation_pressure": {
                   "tail_preserved_elements": 0,
                   "mask_preserved_elements": 0,
-                  "active_written_elements": 1511302600,
-                  "total_destination_elements": 1553203200
+                  "active_written_elements": 1504749000,
+                  "total_destination_elements": 1546649600
                 }
               }
             },
@@ -2173,7 +2204,7 @@
                   "scalar_to_vector": 0,
                   "vector_to_scalar": 0,
                   "scalar_result": 0,
-                  "vsetvl_config": 3904001
+                  "vsetvl_config": 0
                 },
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 0,

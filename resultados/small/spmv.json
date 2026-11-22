@@ -1,5 +1,6 @@
 {
   "generator": "RAVE",
+  "schema_version": "2.0.1",
   "binary": "spmv_vector.exe",
   "vlen_bits": 16384,
   "trace_extended": true,
@@ -16,8 +17,8 @@
       "parent": null,
       "counters": {
         "moved_bytes": {
-          "total": 957078508,
-          "scalar": 953322316,
+          "total": 957078741,
+          "scalar": 953322549,
           "vector": 3756192
         },
         "flops": {
@@ -27,6 +28,8 @@
         },
         "global_stats": {
           "avg_vl_elems": 19.074882,
+          "avg_avl_bytes": 130.917442,
+          "avg_rvl_bytes": 130.004498,
           "avg_vl_bits": 1220.792439,
           "avg_lmul": 1,
           "avg_occupancy": 0.074511,
@@ -34,12 +37,20 @@
           "avg_vlmax_elems": 256,
           "tu_effective": 0,
           "ta_effective": 66024,
-          "unique_vector_registers": 4
+          "unique_vector_registers": 4,
+          "vlen_scalability_iters": {
+            "4096": 29343,
+            "8192": 29343,
+            "16384": 29343,
+            "32768": 28200,
+            "65536": 28173,
+            "131072": 28173
+          }
         },
         "dependencies": {
           "scalar": {
-            "total": 14672,
-            "raw": 14672,
+            "total": 0,
+            "raw": 0,
             "waw": 0,
             "war": 0
           },
@@ -353,8 +364,8 @@
           }
         },
         "instructions_previous_version": {
-          "total": 490356592,
-          "scalar": 490261224,
+          "total": 490357380,
+          "scalar": 490262012,
           "vsetvl": 29344,
           "vector": 66024,
           "sew": [
@@ -382,7 +393,7 @@
                   "scalar_to_vector": 0,
                   "vector_to_scalar": 0,
                   "scalar_result": 0,
-                  "vsetvl_config": 0
+                  "vsetvl_config": 1
                 },
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 0,
@@ -652,7 +663,7 @@
                   "scalar_to_vector": 0,
                   "vector_to_scalar": 7336,
                   "scalar_result": 0,
-                  "vsetvl_config": 29344
+                  "vsetvl_config": 29343
                 },
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 0,
@@ -780,6 +791,8 @@
         },
         "global_stats": {
           "avg_vl_elems": 19.074882,
+          "avg_avl_bytes": 130.917442,
+          "avg_rvl_bytes": 130.004498,
           "avg_vl_bits": 1220.792439,
           "avg_lmul": 1,
           "avg_occupancy": 0.074511,
@@ -787,12 +800,20 @@
           "avg_vlmax_elems": 256,
           "tu_effective": 0,
           "ta_effective": 66024,
-          "unique_vector_registers": 4
+          "unique_vector_registers": 4,
+          "vlen_scalability_iters": {
+            "4096": 29343,
+            "8192": 29343,
+            "16384": 29343,
+            "32768": 28200,
+            "65536": 28173,
+            "131072": 28173
+          }
         },
         "dependencies": {
           "scalar": {
-            "total": 14672,
-            "raw": 14672,
+            "total": 0,
+            "raw": 0,
             "waw": 0,
             "war": 0
           },
@@ -1135,7 +1156,7 @@
                   "scalar_to_vector": 0,
                   "vector_to_scalar": 0,
                   "scalar_result": 0,
-                  "vsetvl_config": 0
+                  "vsetvl_config": 1
                 },
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 0,
@@ -1405,7 +1426,7 @@
                   "scalar_to_vector": 0,
                   "vector_to_scalar": 7336,
                   "scalar_result": 0,
-                  "vsetvl_config": 29344
+                  "vsetvl_config": 29343
                 },
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 0,

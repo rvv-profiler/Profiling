@@ -80,7 +80,7 @@ def buscar_directorio_resultados(input_dir: str | None) -> Path:
     sys.exit("Error: No se encontró el directorio 'resultados/' con archivos JSON.")
 
 
-def extraer_datos_ocupacion(json_path: Path) -> dict[str, float | int]:
+def extraer_datos_ocupacion(json_path: Path) -> dict[str, float | int | str]:
     """Extrae métricas de ocupación, VL y políticas de cola de un JSON."""
     try:
         with open(json_path, "r", encoding="utf-8") as f:
@@ -88,8 +88,12 @@ def extraer_datos_ocupacion(json_path: Path) -> dict[str, float | int]:
     except Exception as e:
         print(f"[AVISO] No se pudo leer '{json_path}': {e}", file=sys.stderr)
         return {
+            "schema_version": "",
             "occupancy": 0.0,
             "vl_elems": 0.0,
+            "vl_bits": 0.0,
+            "avl_bits": 0.0,
+            "rvl_bits": 0.0,
             "vlmax_elems": 0.0,
             "lmul": 1.0,
             "ta_count": 0,
@@ -97,11 +101,17 @@ def extraer_datos_ocupacion(json_path: Path) -> dict[str, float | int]:
             "total_vec": 0,
         }
 
+    schema_version = str(data.get("schema_version", ""))
+
     regions = data.get("regions", [])
     if not regions:
         return {
+            "schema_version": schema_version,
             "occupancy": 0.0,
             "vl_elems": 0.0,
+            "vl_bits": 0.0,
+            "avl_bits": 0.0,
+            "rvl_bits": 0.0,
             "vlmax_elems": 0.0,
             "lmul": 1.0,
             "ta_count": 0,
@@ -115,6 +125,10 @@ def extraer_datos_ocupacion(json_path: Path) -> dict[str, float | int]:
 
     occ = float(gs.get("avg_occupancy", 0.0))
     vl_elems = float(gs.get("avg_vl_elems", 0.0))
+    vl_bits = float(gs.get("avg_vl_bits", 0.0))
+    # En schema 2.0.0 las métricas de AVL y RVL se registran en bytes (avg_avl_bytes, avg_rvl_bytes)
+    avl_bytes = float(gs.get("avg_avl_bytes", 0.0))
+    rvl_bytes = float(gs.get("avg_rvl_bytes", 0.0))
     vlmax_elems = float(gs.get("avg_vlmax_elems", 0.0))
     lmul = float(gs.get("avg_lmul", 1.0))
     ta_count = int(gs.get("ta_effective", 0))
@@ -124,8 +138,12 @@ def extraer_datos_ocupacion(json_path: Path) -> dict[str, float | int]:
     total_vec = sum(s.get("instr", 0) for s in sew_list)
 
     return {
+        "schema_version": schema_version,
         "occupancy": occ,
         "vl_elems": vl_elems,
+        "vl_bits": vl_bits,
+        "avl_bytes": avl_bytes,
+        "rvl_bytes": rvl_bytes,
         "vlmax_elems": vlmax_elems,
         "lmul": lmul,
         "ta_count": ta_count,
@@ -334,6 +352,149 @@ def generar_figura_ocupacion(
     print(f"[OK] Gráfica de ocupación guardada en: {ruta_salida}")
 
 
+def generar_figura_barras_bytes(
+    datos: dict[str, dict[str, dict[str, float | int | str]]],
+    ruta_salida: Path,
+    campo: str = "avl_bytes",
+    titulo_metrica: str = "AVL",
+    nombre_campo_json: str = "avg_avl_bytes",
+    dpi: int = 300,
+) -> None:
+    """Genera un gráfico de barras agrupadas de longitud vectorial (AVL o RVL) en bytes por benchmark y tamaño."""
+    benchmarks = sorted(datos.keys())
+    if not benchmarks:
+        print(f"[AVISO] No hay datos disponibles para graficar barras de {titulo_metrica}.")
+        return
+
+    # Comprobación de versión de esquema (requiere 2.0.0 o 2.0.1+)
+    archivos_antiguos = []
+    total_archivos = 0
+    for b in benchmarks:
+        for s in TAMANOS_ORDEN:
+            d = datos[b].get(s, {})
+            if d:
+                total_archivos += 1
+                v = d.get("schema_version", "")
+                if not (v.startswith("2.0.") or v.startswith("2.")):
+                    archivos_antiguos.append(f"{b}/{s} (version='{v}')")
+
+    if archivos_antiguos:
+        print(
+            f"[INFO] Se omite la generación de la gráfica de barras de {titulo_metrica} ({ruta_salida.name}):\n"
+            f"       Se requiere schema_version >= '2.0.0' ({nombre_campo_json}), pero {len(archivos_antiguos)}/{total_archivos} "
+            f"archivos tienen versión previa o no contienen dicho campo.",
+            file=sys.stderr,
+        )
+        return
+
+    fig, ax = plt.subplots(figsize=(16.0, 7.5))
+
+    n_bench = len(benchmarks)
+    x = np.arange(n_bench)
+    tamanios = TAMANOS_ORDEN
+    n_tam = len(tamanios)
+    width = 0.19  # Ancho de cada barra
+
+    # Hallar valor máximo de bytes para dimensionar el eje Y
+    max_bytes = 0.0
+    for b in benchmarks:
+        for s in tamanios:
+            vb = float(datos[b].get(s, {}).get(campo, 0.0))
+            if vb > max_bytes:
+                max_bytes = vb
+
+    # Eje Y: Escala logarítmica (base 2) con inicio en (16384 bits / 8) / 4 = 2048 B / 4 = 512 B
+    vlen_bytes = 16384.0 / 8.0  # 2048 Bytes
+    ymin = vlen_bytes / 4.0      # 512 Bytes
+    top_calc = max(vlen_bytes, max_bytes)
+    ymax = 2.0 ** np.ceil(np.log2(top_calc * 1.8))
+
+    # Barras para cada tamaño
+    for i, s in enumerate(tamanios):
+        vals = [float(datos[b].get(s, {}).get(campo, 0.0)) for b in benchmarks]
+        offsets = x + (i - (n_tam - 1) / 2.0) * width
+        vals_plot = [max(v, ymin) if v > 0 else ymin for v in vals]
+        rects = ax.bar(
+            offsets,
+            vals_plot,
+            width,
+            label=f"Escala {s.capitalize()}",
+            color=COLORES_TAMANOS[s],
+            edgecolor="#1e293b",
+            linewidth=0.7,
+            zorder=3,
+        )
+
+        # Anotar el valor exacto encima de cada barra
+        for rect, real_v in zip(rects, vals):
+            if real_v > 0:
+                color_txt = "#64748b" if real_v < ymin else "#0f172a"
+                txt = f"{int(round(real_v))}" if real_v >= ymin else f"({int(round(real_v))})"
+                ax.annotate(
+                    txt,
+                    xy=(rect.get_x() + rect.get_width() / 2.0, rect.get_height()),
+                    xytext=(0, 4),
+                    textcoords="offset points",
+                    ha="center",
+                    va="bottom",
+                    fontsize=7.5,
+                    fontweight="bold",
+                    color=color_txt,
+                    rotation=90,
+                    zorder=4,
+                )
+
+    # Línea de referencia VLEN = 2048 Bytes (16384 bits)
+    ax.axhline(
+        vlen_bytes,
+        color="#dc2626",
+        linestyle="--",
+        linewidth=1.3,
+        alpha=0.85,
+        label=f"VLEN = 2k ({int(vlen_bytes)} Bytes)",
+        zorder=2,
+    )
+
+    # Eje X: Benchmarks
+    ax.set_xticks(x)
+    ax.set_xticklabels(benchmarks, fontsize=10.5, fontweight="bold", rotation=20, ha="right")
+    ax.set_xlabel("Benchmark", fontsize=11.5, fontweight="bold", labelpad=8)
+
+    # Configuración de escala logarítmica y ticks
+    ax.set_yscale("log", base=2)
+    ax.set_ylim(ymin, ymax)
+
+    ticks_y = [ymin * (2.0 ** k) for k in range(int(np.log2(ymax / ymin)) + 1)]
+    labels_y = [f"{int(t)}" if t < 1024 else f"{int(t // 1024)}k" for t in ticks_y]
+    ax.set_yticks(ticks_y)
+    ax.set_yticklabels(labels_y, fontsize=10.5, fontweight="bold")
+    ax.set_ylabel(f"Bytes ({titulo_metrica}) — Escala Logarítmica (base 2)", fontsize=11.5, fontweight="bold", labelpad=8)
+
+    ax.grid(axis="y", which="both", linestyle="--", alpha=0.5, zorder=0)
+
+    ax.set_title(
+        f"Longitud Vectorial ({titulo_metrica}) Media en Bytes ({nombre_campo_json}) por Benchmark y Escala de Problema",
+        fontsize=13,
+        fontweight="bold",
+        pad=30,
+    )
+
+    ax.legend(
+        loc="lower center",
+        bbox_to_anchor=(0.5, 1.01),
+        ncol=5,
+        fontsize=9.5,
+        framealpha=0.95,
+        edgecolor="#cbd5e1",
+    )
+
+    plt.tight_layout()
+    ruta_salida.parent.mkdir(parents=True, exist_ok=True)
+    plt.savefig(ruta_salida, dpi=dpi, bbox_inches="tight")
+    plt.close(fig)
+    print(f"[OK] Gráfica de barras de {titulo_metrica} guardada en: {ruta_salida}")
+
+
 def exportar_csv(
     datos: dict[str, dict[str, dict[str, float | int]]],
     ruta_csv: Path,
@@ -443,6 +604,16 @@ def main() -> None:
         help="Ruta del archivo de imagen de salida (.png)",
     )
     parser.add_argument(
+        "--output-bars",
+        default=str(BASE_DIR / "FIGURAS" / "grafica_avl_bytes_barras.png"),
+        help="Ruta de la figura de barras de bytes AVL (.png) (por defecto: FIGURAS/grafica_avl_bytes_barras.png)",
+    )
+    parser.add_argument(
+        "--output-bars-rvl",
+        default=str(BASE_DIR / "FIGURAS" / "grafica_rvl_bytes_barras.png"),
+        help="Ruta de la figura de barras de bytes RVL (.png) (por defecto: FIGURAS/grafica_rvl_bytes_barras.png)",
+    )
+    parser.add_argument(
         "--csv",
         default=str(BASE_DIR / "FIGURAS" / "ocupacion_vl.csv"),
         help="Ruta para exportar el archivo CSV de datos",
@@ -464,6 +635,26 @@ def main() -> None:
 
     ruta_salida = Path(args.output).resolve()
     generar_figura_ocupacion(datos, ruta_salida, dpi=args.dpi)
+
+    ruta_salida_barras = Path(args.output_bars).resolve()
+    generar_figura_barras_bytes(
+        datos,
+        ruta_salida_barras,
+        campo="avl_bytes",
+        titulo_metrica="AVL",
+        nombre_campo_json="avg_avl_bytes",
+        dpi=args.dpi,
+    )
+
+    ruta_salida_barras_rvl = Path(args.output_bars_rvl).resolve()
+    generar_figura_barras_bytes(
+        datos,
+        ruta_salida_barras_rvl,
+        campo="rvl_bytes",
+        titulo_metrica="RVL",
+        nombre_campo_json="avg_rvl_bytes",
+        dpi=args.dpi,
+    )
 
     if args.csv:
         ruta_csv = Path(args.csv).resolve()

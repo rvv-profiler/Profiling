@@ -1,5 +1,6 @@
 {
   "generator": "RAVE",
+  "schema_version": "2.0.1",
   "binary": "swaptions_vector.exe",
   "vlen_bits": 16384,
   "trace_extended": true,
@@ -16,8 +17,8 @@
       "parent": null,
       "counters": {
         "moved_bytes": {
-          "total": 244267229,
-          "scalar": 18796765,
+          "total": 244267462,
+          "scalar": 18796998,
           "vector": 225470464
         },
         "flops": {
@@ -27,6 +28,8 @@
         },
         "global_stats": {
           "avg_vl_elems": 320.089225,
+          "avg_avl_bytes": 1988.659733,
+          "avg_rvl_bytes": 1986.446011,
           "avg_vl_bits": 16374.575029,
           "avg_lmul": 1,
           "avg_occupancy": 0.999425,
@@ -34,14 +37,22 @@
           "avg_vlmax_elems": 320.236491,
           "tu_effective": 0,
           "ta_effective": 512,
-          "unique_vector_registers": 31
+          "unique_vector_registers": 31,
+          "vlen_scalability_iters": {
+            "4096": 20776,
+            "8192": 10518,
+            "16384": 5389,
+            "32768": 5389,
+            "65536": 5389,
+            "131072": 5389
+          }
         },
         "dependencies": {
           "scalar": {
-            "total": 93071,
-            "raw": 93068,
-            "waw": 0,
-            "war": 3
+            "total": 5,
+            "raw": 0,
+            "waw": 5,
+            "war": 0
           },
           "vector": {
             "total": 2940189,
@@ -353,8 +364,8 @@
         "memory_addresses": {
         },
         "instructions_previous_version": {
-          "total": 7816617,
-          "scalar": 6924663,
+          "total": 7817382,
+          "scalar": 6925428,
           "vsetvl": 5390,
           "vector": 886564,
           "sew": [
@@ -382,7 +393,7 @@
                   "scalar_to_vector": 0,
                   "vector_to_scalar": 0,
                   "scalar_result": 6,
-                  "vsetvl_config": 0
+                  "vsetvl_config": 15
                 },
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 0,
@@ -429,22 +440,22 @@
                   "layout_conversions": {
                     "instr": 512,
                     "vrf_bytes_read": 524288,
-                    "vrf_bytes_written": 1048576
+                    "vrf_bytes_written": 524288
                   }
                 }
               },
               "policies": {
                 "policy_selection": {
                   "tu_instructions": 0,
-                  "ta_instructions": 31774,
+                  "ta_instructions": 31518,
                   "mu_masked_instructions": 0,
                   "ma_masked_instructions": 0
                 },
                 "preservation_pressure": {
                   "tail_preserved_elements": 0,
                   "mask_preserved_elements": 0,
-                  "active_written_elements": 65073152,
-                  "total_destination_elements": 65073152
+                  "active_written_elements": 64548864,
+                  "total_destination_elements": 64548864
                 }
               }
             },
@@ -652,7 +663,7 @@
                   "scalar_to_vector": 153472,
                   "vector_to_scalar": 0,
                   "scalar_result": 0,
-                  "vsetvl_config": 5390
+                  "vsetvl_config": 5375
                 },
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 7143424,
@@ -706,15 +717,15 @@
               "policies": {
                 "policy_selection": {
                   "tu_instructions": 0,
-                  "ta_instructions": 854784,
+                  "ta_instructions": 806400,
                   "mu_masked_instructions": 0,
                   "ma_masked_instructions": 40832
                 },
                 "preservation_pressure": {
                   "tail_preserved_elements": 0,
                   "mask_preserved_elements": 0,
-                  "active_written_elements": 212668928,
-                  "total_destination_elements": 218824704
+                  "active_written_elements": 200347904,
+                  "total_destination_elements": 206438400
                 }
               }
             }
