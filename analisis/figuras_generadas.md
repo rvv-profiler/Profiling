@@ -33,7 +33,7 @@ Ubicación: `analisis/FIGURAS/*.png`.
 | `grafica_ocupacion_vl.png` | Panel A: Matriz heatmap de ocupación normalizada ρ (%) por benchmark y tamaño (tiny→large) con fila de promedio global y delta. Panel B: Curvas de escalabilidad inter-tamaño por categorías (saturados, escalables, limitados). |
 | `grafica_avl_bytes_barras.png` | Gráfico de barras agrupadas de longitud vectorial media de aplicación en bytes (`avg_avl_bytes`) para cada benchmark y tamaño, en escala log2 con marcas de potencia de 2 a partir de 512 B. Requiere schema 2.0.0+. |
 | `grafica_rvl_bytes_barras.png` | Gráfico de barras agrupadas de longitud vectorial solicitada bruta en bytes (`avg_rvl_bytes`) para cada benchmark y tamaño, sin filtrar stripmining. Requiere schema 2.0.0+. |
-| `heatmap_vlen_escalabilidad.png` | Cuatro paneles heatmap (tiny, small, medium, large): % de iteraciones restantes respecto a 4k (100% -> 3.125%) para los 6 bins de VLEN (4k, 8k, 16k, 32k, 64k, 128k). Permite detectar los puntos de saturación ("knee points"). Requiere schema 2.0.1+. |
+| `heatmap_vlen_escalabilidad.png` | Cuatro paneles heatmap (tiny, small, medium, large): % de iteraciones restantes respecto a 4k (100% -> 3.125%) para los 6 bins de VLEN (4k, 8k, 16k, 32k, 64k, 128k). Permite detectar los puntos de saturación. Requiere schema 2.0.1+. |
 | `curvas_vlen_escalabilidad.png` | Cuatro paneles con curvas log-log del factor de reducción de iteraciones (Speedup respecto a 4k: 1x a 32x) frente a la diagonal ideal lineal $y=x$, con los colores agrupados por tamaño de problema. Requiere schema 2.0.1+. |
 
 ## 2. Ranking de instrucciones
