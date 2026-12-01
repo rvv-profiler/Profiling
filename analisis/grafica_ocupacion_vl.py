@@ -569,31 +569,6 @@ def exportar_csv(
     print(f"[OK] CSV de ocupación guardado en: {ruta_csv}")
 
 
-def imprimir_tabla_consola(datos: dict[str, dict[str, dict[str, float | int]]]) -> None:
-    """Muestra un resumen ordenado en la terminal."""
-    print("\n" + "=" * 86)
-    print("CAPÍTULO 3: OCUPACIÓN VECTORIAL NORMALIZADA (ρ = VL/VLMAX) EN RiVEC")
-    print("=" * 86)
-    print(f"{'Benchmark':<16} | {'Tiny':>8} | {'Small':>8} | {'Medium':>8} | {'Large':>8} | {'Media':>8} | {'Delta':>8}")
-    print("-" * 86)
-
-    benchmarks = sorted(datos.keys())
-    medias = {b: np.mean([datos[b].get(s, {}).get("occupancy", 0.0) * 100.0 for s in TAMANOS_ORDEN]) for b in benchmarks}
-    benchmarks_ord = sorted(benchmarks, key=lambda b: medias[b], reverse=True)
-
-    for b in benchmarks_ord:
-        occs = [datos[b].get(s, {}).get("occupancy", 0.0) * 100.0 for s in TAMANOS_ORDEN]
-        delta = occs[-1] - occs[0]
-        print(f"{b:<16} | {occs[0]:7.2f}% | {occs[1]:7.2f}% | {occs[2]:7.2f}% | {occs[3]:7.2f}% | {medias[b]:7.2f}% | {delta:+7.2f}%")
-
-    print("-" * 86)
-    prom_t = [np.mean([datos[b].get(s, {}).get("occupancy", 0.0) * 100.0 for b in benchmarks]) for s in TAMANOS_ORDEN]
-    prom_delta = prom_t[-1] - prom_t[0]
-    prom_media = np.mean(prom_t)
-    print(f"{'PROMEDIO GLOBAL':<16} | {prom_t[0]:7.2f}% | {prom_t[1]:7.2f}% | {prom_t[2]:7.2f}% | {prom_t[3]:7.2f}% | {prom_media:7.2f}% | {prom_delta:+7.2f}%")
-    print("=" * 86 + "\n")
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Generador de análisis global de ocupación vectorial (Capítulo 3) a partir de resultados/*/*.json"
@@ -636,7 +611,6 @@ def main() -> None:
     print(f"Leyendo archivos JSON desde: {dir_resultados}/*/*.json")
 
     datos = cargar_datos(dir_resultados)
-    imprimir_tabla_consola(datos)
 
     ruta_salida = Path(args.output).resolve()
     generar_figura_ocupacion(datos, ruta_salida, dpi=args.dpi)

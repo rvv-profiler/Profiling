@@ -1,3 +1,3 @@
 # Dependencias Python para los scripts de analisis/ y generate_figures.py
-numpy
-matplotlib
+numpy==1.26.4
+matplotlib==3.6.3
