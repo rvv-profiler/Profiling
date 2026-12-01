@@ -17,8 +17,8 @@
       "parent": null,
       "counters": {
         "moved_bytes": {
-          "total": 1300302810,
-          "scalar": 545303402,
+          "total": 1300621279,
+          "scalar": 545621871,
           "vector": 754999408
         },
         "flops": {
@@ -28,8 +28,8 @@
         },
         "global_stats": {
           "avg_vl_elems": 291.334004,
-          "avg_avl_bytes": 257.356108,
-          "avg_rvl_bytes": 257.354799,
+          "avg_avl_bytes": 257.356352,
+          "avg_rvl_bytes": 257.355043,
           "avg_vl_bits": 4281.441335,
           "avg_lmul": 1,
           "avg_occupancy": 0.261318,
@@ -39,12 +39,12 @@
           "ta_effective": 27525338,
           "unique_vector_registers": 27,
           "vlen_scalability_iters": {
-            "4096": 1179873,
-            "8192": 1179871,
-            "16384": 1179870,
-            "32768": 1179870,
-            "65536": 1179870,
-            "131072": 1179870
+            "4096": 1179865,
+            "8192": 1179865,
+            "16384": 1179865,
+            "32768": 1179865,
+            "65536": 1179865,
+            "131072": 1179865
           }
         },
         "dependencies": {
@@ -353,19 +353,19 @@
           }
         },
         "masked": {
-          "masked_active_elements": 18213107,
-          "avg_density": 0.482483,
+          "masked_active_elements": 18216552,
+          "avg_density": 0.482574,
           "arith": {
             "instr": 393216,
-            "avg_density": 0.482483,
-            "stddev_density": 0.082591
+            "avg_density": 0.482574,
+            "stddev_density": 0.080524
           }
         },
         "memory_addresses": {
         },
         "instructions_previous_version": {
-          "total": 307639071,
-          "scalar": 275788098,
+          "total": 307815452,
+          "scalar": 275964479,
           "vsetvl": 1179871,
           "vector": 30671102,
           "sew": [
@@ -393,7 +393,7 @@
                   "scalar_to_vector": 0,
                   "vector_to_scalar": 0,
                   "scalar_result": 6,
-                  "vsetvl_config": 8
+                  "vsetvl_config": 7
                 },
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 0,
@@ -573,7 +573,7 @@
                   "scalar_to_vector": 5505024,
                   "vector_to_scalar": 1572864,
                   "scalar_result": 0,
-                  "vsetvl_config": 1179863
+                  "vsetvl_config": 1179864
                 },
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 37748736,
@@ -634,7 +634,7 @@
                 "preservation_pressure": {
                   "tail_preserved_elements": 0,
                   "mask_preserved_elements": 0,
-                  "active_written_elements": 2322479603,
+                  "active_written_elements": 2322483048,
                   "total_destination_elements": 13287665664
                 }
               }
@@ -1579,12 +1579,12 @@
           "ta_effective": 0,
           "unique_vector_registers": 2,
           "vlen_scalability_iters": {
-            "4096": 5,
-            "8192": 5,
-            "16384": 5,
-            "32768": 5,
-            "65536": 5,
-            "131072": 5
+            "4096": 0,
+            "8192": 0,
+            "16384": 0,
+            "32768": 0,
+            "65536": 0,
+            "131072": 0
           }
         },
         "dependencies": {
@@ -4471,8 +4471,8 @@
       "parent": "GLOBAL_REGION",
       "counters": {
         "moved_bytes": {
-          "total": 780377876,
-          "scalar": 25403044,
+          "total": 780377984,
+          "scalar": 25403152,
           "vector": 754974832
         },
         "flops": {
@@ -4482,8 +4482,8 @@
         },
         "global_stats": {
           "avg_vl_elems": 291.331942,
-          "avg_avl_bytes": 257.356108,
-          "avg_rvl_bytes": 257.356108,
+          "avg_avl_bytes": 257.356352,
+          "avg_rvl_bytes": 257.356352,
           "avg_vl_bits": 4281.427130,
           "avg_lmul": 1,
           "avg_occupancy": 0.261318,
@@ -4493,8 +4493,8 @@
           "ta_effective": 27525338,
           "unique_vector_registers": 25,
           "vlen_scalability_iters": {
-            "4096": 1179868,
-            "8192": 1179866,
+            "4096": 1179865,
+            "8192": 1179865,
             "16384": 1179865,
             "32768": 1179865,
             "65536": 1179865,
@@ -4807,19 +4807,19 @@
           }
         },
         "masked": {
-          "masked_active_elements": 18213107,
-          "avg_density": 0.482483,
+          "masked_active_elements": 18216552,
+          "avg_density": 0.482574,
           "arith": {
             "instr": 393216,
-            "avg_density": 0.482483,
-            "stddev_density": 0.082591
+            "avg_density": 0.482574,
+            "stddev_density": 0.080524
           }
         },
         "memory_addresses": {
         },
         "instructions_previous_version": {
-          "total": 44138732,
-          "scalar": 12287801,
+          "total": 44138842,
+          "scalar": 12287911,
           "vsetvl": 1179865,
           "vector": 30671066,
           "sew": [
@@ -4847,7 +4847,7 @@
                   "scalar_to_vector": 0,
                   "vector_to_scalar": 0,
                   "scalar_result": 0,
-                  "vsetvl_config": 2
+                  "vsetvl_config": 1
                 },
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 0,
@@ -5027,7 +5027,7 @@
                   "scalar_to_vector": 5505024,
                   "vector_to_scalar": 1572864,
                   "scalar_result": 0,
-                  "vsetvl_config": 1179863
+                  "vsetvl_config": 1179864
                 },
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 37748736,
@@ -5088,7 +5088,7 @@
                 "preservation_pressure": {
                   "tail_preserved_elements": 0,
                   "mask_preserved_elements": 0,
-                  "active_written_elements": 2322479603,
+                  "active_written_elements": 2322483048,
                   "total_destination_elements": 13287665664
                 }
               }
@@ -5273,8 +5273,8 @@
       "parent": "GLOBAL_REGION",
       "counters": {
         "moved_bytes": {
-          "total": 505380336,
-          "scalar": 505380336,
+          "total": 505698697,
+          "scalar": 505698697,
           "vector": 0
         },
         "flops": {
@@ -5615,8 +5615,8 @@
         "memory_addresses": {
         },
         "instructions_previous_version": {
-          "total": 255318242,
-          "scalar": 255318242,
+          "total": 255494513,
+          "scalar": 255494513,
           "vsetvl": 0,
           "vector": 0,
           "sew": [

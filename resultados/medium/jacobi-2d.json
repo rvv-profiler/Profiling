@@ -17,8 +17,8 @@
       "parent": null,
       "counters": {
         "moved_bytes": {
-          "total": 695958351,
-          "scalar": 488692303,
+          "total": 695958361,
+          "scalar": 488692313,
           "vector": 207266048
         },
         "flops": {
@@ -28,8 +28,8 @@
         },
         "global_stats": {
           "avg_vl_elems": 578.789280,
-          "avg_avl_bytes": 2027.555000,
-          "avg_rvl_bytes": 2022.498753,
+          "avg_avl_bytes": 2032,
+          "avg_rvl_bytes": 2026.932668,
           "avg_vl_bits": 16279.173371,
           "avg_lmul": 1,
           "avg_occupancy": 0.993602,
@@ -359,8 +359,8 @@
         "memory_addresses": {
         },
         "instructions_previous_version": {
-          "total": 220654586,
-          "scalar": 220095182,
+          "total": 220654593,
+          "scalar": 220095189,
           "vsetvl": 401,
           "vector": 559003,
           "sew": [
@@ -388,7 +388,7 @@
                   "scalar_to_vector": 0,
                   "vector_to_scalar": 0,
                   "scalar_result": 1,
-                  "vsetvl_config": 2
+                  "vsetvl_config": 1
                 },
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 0,
@@ -658,7 +658,7 @@
                   "scalar_to_vector": 200,
                   "vector_to_scalar": 0,
                   "scalar_result": 0,
-                  "vsetvl_config": 399
+                  "vsetvl_config": 400
                 },
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 0,
@@ -793,8 +793,8 @@
         },
         "global_stats": {
           "avg_vl_elems": 578.781395,
-          "avg_avl_bytes": 2027.555000,
-          "avg_rvl_bytes": 2027.555000,
+          "avg_avl_bytes": 2032,
+          "avg_rvl_bytes": 2032,
           "avg_vl_bits": 16279.172809,
           "avg_lmul": 1,
           "avg_occupancy": 0.993602,
@@ -1153,7 +1153,7 @@
                   "scalar_to_vector": 0,
                   "vector_to_scalar": 0,
                   "scalar_result": 0,
-                  "vsetvl_config": 1
+                  "vsetvl_config": 0
                 },
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 0,
@@ -1423,7 +1423,7 @@
                   "scalar_to_vector": 200,
                   "vector_to_scalar": 0,
                   "scalar_result": 0,
-                  "vsetvl_config": 399
+                  "vsetvl_config": 400
                 },
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 0,

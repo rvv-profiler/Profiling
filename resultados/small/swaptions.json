@@ -17,8 +17,8 @@
       "parent": null,
       "counters": {
         "moved_bytes": {
-          "total": 244267462,
-          "scalar": 18796998,
+          "total": 244267482,
+          "scalar": 18797018,
           "vector": 225470464
         },
         "flops": {
@@ -28,8 +28,8 @@
         },
         "global_stats": {
           "avg_vl_elems": 320.089225,
-          "avg_avl_bytes": 1988.659733,
-          "avg_rvl_bytes": 1986.446011,
+          "avg_avl_bytes": 1954.044577,
+          "avg_rvl_bytes": 1951.869388,
           "avg_vl_bits": 16374.575029,
           "avg_lmul": 1,
           "avg_occupancy": 0.999425,
@@ -39,12 +39,12 @@
           "ta_effective": 512,
           "unique_vector_registers": 31,
           "vlen_scalability_iters": {
-            "4096": 20776,
-            "8192": 10518,
-            "16384": 5389,
-            "32768": 5389,
-            "65536": 5389,
-            "131072": 5389
+            "4096": 20768,
+            "8192": 10512,
+            "16384": 5384,
+            "32768": 5384,
+            "65536": 5384,
+            "131072": 5384
           }
         },
         "dependencies": {
@@ -364,8 +364,8 @@
         "memory_addresses": {
         },
         "instructions_previous_version": {
-          "total": 7817382,
-          "scalar": 6925428,
+          "total": 7817394,
+          "scalar": 6925440,
           "vsetvl": 5390,
           "vector": 886564,
           "sew": [
@@ -393,7 +393,7 @@
                   "scalar_to_vector": 0,
                   "vector_to_scalar": 0,
                   "scalar_result": 6,
-                  "vsetvl_config": 15
+                  "vsetvl_config": 14
                 },
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 0,
@@ -663,7 +663,7 @@
                   "scalar_to_vector": 153472,
                   "vector_to_scalar": 0,
                   "scalar_result": 0,
-                  "vsetvl_config": 5375
+                  "vsetvl_config": 5376
                 },
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 7143424,

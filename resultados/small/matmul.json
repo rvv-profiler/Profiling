@@ -28,8 +28,8 @@
         },
         "global_stats": {
           "avg_vl_elems": 447.996745,
-          "avg_avl_bytes": 1023.972657,
-          "avg_rvl_bytes": 1023.972657,
+          "avg_avl_bytes": 1024,
+          "avg_rvl_bytes": 1024,
           "avg_vl_bits": 9557.319445,
           "avg_lmul": 1,
           "avg_occupancy": 0.583332,
@@ -39,12 +39,12 @@
           "ta_effective": 81921,
           "unique_vector_registers": 4,
           "vlen_scalability_iters": {
-            "4096": 65536,
-            "8192": 32768,
-            "16384": 32768,
-            "32768": 32768,
-            "65536": 32768,
-            "131072": 32768
+            "4096": 65538,
+            "8192": 32769,
+            "16384": 32769,
+            "32768": 32769,
+            "65536": 32769,
+            "131072": 32769
           }
         },
         "dependencies": {
@@ -388,7 +388,7 @@
                   "scalar_to_vector": 0,
                   "vector_to_scalar": 0,
                   "scalar_result": 0,
-                  "vsetvl_config": 1
+                  "vsetvl_config": 0
                 },
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 0,
@@ -658,7 +658,7 @@
                   "scalar_to_vector": 0,
                   "vector_to_scalar": 16384,
                   "scalar_result": 0,
-                  "vsetvl_config": 32768
+                  "vsetvl_config": 32769
                 },
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 0,
@@ -785,8 +785,8 @@
         },
         "global_stats": {
           "avg_vl_elems": 447.996745,
-          "avg_avl_bytes": 1023.972657,
-          "avg_rvl_bytes": 1023.972657,
+          "avg_avl_bytes": 1024,
+          "avg_rvl_bytes": 1024,
           "avg_vl_bits": 9557.319445,
           "avg_lmul": 1,
           "avg_occupancy": 0.583332,
@@ -796,12 +796,12 @@
           "ta_effective": 81921,
           "unique_vector_registers": 4,
           "vlen_scalability_iters": {
-            "4096": 65536,
-            "8192": 32768,
-            "16384": 32768,
-            "32768": 32768,
-            "65536": 32768,
-            "131072": 32768
+            "4096": 65538,
+            "8192": 32769,
+            "16384": 32769,
+            "32768": 32769,
+            "65536": 32769,
+            "131072": 32769
           }
         },
         "dependencies": {
@@ -1145,7 +1145,7 @@
                   "scalar_to_vector": 0,
                   "vector_to_scalar": 0,
                   "scalar_result": 0,
-                  "vsetvl_config": 1
+                  "vsetvl_config": 0
                 },
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 0,
@@ -1415,7 +1415,7 @@
                   "scalar_to_vector": 0,
                   "vector_to_scalar": 16384,
                   "scalar_result": 0,
-                  "vsetvl_config": 32768
+                  "vsetvl_config": 32769
                 },
                 "elements_affected": {
                   "broadcast_vx_consumed_elements": 0,
