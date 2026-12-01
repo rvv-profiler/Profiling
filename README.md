@@ -11,11 +11,11 @@ benchmarks están como submódulos, cada uno con su propio README.
 | `rave-ext/` | Submódulo: perfilador RAVE extendido. |
 | `RiVEC/` | Submódulo: suite de benchmarks RiVEC. |
 | `rvv-evaluation/` | Submódulo: apps, proxy benchmarks y microbenchmarks. |
-| `profiler/` | Submódulo: interfaz gráfica del perfilador (SDL3). |
 | `resultados/` | Resultados de las ejecuciones (JSON + logs). Forma parte de este repo. |
-| `run_*.sh` | Scripts de compilación y perfilado. |
+| `analisis/` | Scripts Python y shell para generar figuras y rankings a partir de `resultados/`. |
+| `scripts/run_*.sh` | Scripts de compilación y perfilado. |
+| `scripts/lib/common.sh` | Resolución de rutas y utilidades comunes. |
 | `config.example.sh` | Plantilla de configuración local. |
-| `lib/common.sh` | Resolución de rutas y utilidades comunes. |
 | `docs/` | Documentos y notas. |
 
 ## Requisitos
@@ -68,18 +68,18 @@ resultados están en otra ubicación. Las variables principales son `RAVE_HOME`,
 
 | Script | Qué hace |
 | --- | --- |
-| `./run_apps_bench.sh` | Perfila las aplicaciones de `rvv-evaluation/apps_bench` (qsim). |
-| `./run_assembly_microbench.sh` | Perfila los microbenchmarks de ensamblador. |
-| `./run_proxy_bench.sh` | Perfila `gemm`, `spmv-v2` y `darknet`. |
-| `./run_rivec.sh <tiny\|small\|medium\|large>` | Compila y perfila la variante vectorial de RiVEC. |
+| `./scripts/run_apps_bench.sh` | Perfila las aplicaciones de `rvv-evaluation/apps_bench` (qsim). |
+| `./scripts/run_assembly_microbench.sh` | Perfila los microbenchmarks de ensamblador. |
+| `./scripts/run_proxy_bench.sh` | Perfila `gemm`, `spmv-v2` y `darknet`. |
+| `./scripts/run_rivec.sh <tiny\|small\|medium\|large>` | Compila y perfila la variante vectorial de RiVEC. |
 
 Ejemplos:
 
 ```bash
-./run_apps_bench.sh
-./run_assembly_microbench.sh arith_instr
-SKIP_BUILD=1 ./run_proxy_bench.sh gemm
-./run_rivec.sh small
+./scripts/run_apps_bench.sh
+./scripts/run_assembly_microbench.sh arith_instr
+SKIP_BUILD=1 ./scripts/run_proxy_bench.sh gemm
+./scripts/run_rivec.sh small
 ```
 
 Los resultados se guardan en `resultados/`. Los scripts aceptan variables como `TIMEOUT`,

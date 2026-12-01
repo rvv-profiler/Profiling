@@ -1,17 +1,25 @@
 #!/usr/bin/env bash
 
 # Lanza la generacion de figuras para TODOS los JSON de resultados/ y, al
-# final, el ranking de instrucciones. No recibe argumentos: recorre todo el
-# arbol de resultados/ y replica su estructura bajo FIGURAS/:
+# final, las figuras globales y el ranking de instrucciones. No recibe
+# argumentos: recorre todo el arbol de resultados/ y replica su estructura
+# bajo output/individuales/:
 #
-#   resultados/<carpeta>/<app>.json -> FIGURAS/<carpeta>/<APP>/<region>/*.png
+#   resultados/<carpeta>/<app>.json -> output/individuales/<carpeta>/<APP>/<region>/*.png
 
-# Dependencias Python locales (numpy, matplotlib) instaladas en python_libs/
-# con las ruedas de vendor/: el Python del sistema no las trae.
-export PYTHONPATH="$PWD/python_libs${PYTHONPATH:+:$PYTHONPATH}"
-export MPLCONFIGDIR="${MPLCONFIGDIR:-$PWD/.matplotlib}"
+set -u
 
-RESULTADOS="../resultados"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd -- "$SCRIPT_DIR/.." && pwd)"
+
+# Dependencias Python locales (numpy, matplotlib) si existen en python_libs/
+if [ -d "$SCRIPT_DIR/python_libs" ]; then
+	export PYTHONPATH="$SCRIPT_DIR/python_libs${PYTHONPATH:+:$PYTHONPATH}"
+fi
+export MPLCONFIGDIR="${MPLCONFIGDIR:-${TMPDIR:-/tmp}/mplconfig}"
+
+RESULTADOS="$ROOT_DIR/resultados"
+GEN_FIGURES="$ROOT_DIR/rave-ext/utils/figures/generate_figures.py"
 
 if [ ! -d "$RESULTADOS" ]; then
 	echo "Error: '$RESULTADOS' no es un directorio valido." >&2
@@ -29,17 +37,17 @@ echo "Procesando ${#JSONS[@]} JSON de $RESULTADOS ..."
 for archivo in "${JSONS[@]}"; do
 	# Carpeta relativa del JSON respecto a resultados/: replica la estructura
 	rel_dir=$(dirname "${archivo#$RESULTADOS/}")
-	dir_figuras="FIGURAS/individuales/$rel_dir"
+	dir_figuras="$SCRIPT_DIR/output/individuales/$rel_dir"
 	mkdir -p "$dir_figuras"
 	echo "Procesando: $archivo"
-	python3 ../rave-ext/utils/figures/generate_figures.py -o "$dir_figuras" "$archivo"
+	python3 "$GEN_FIGURES" -o "$dir_figuras" "$archivo"
 done
 
-# Ranking de instrucciones: lee todos los JSON de ../resultados y escribe
-# sus CSV y figuras en salida_ranking/.
-echo "Generando ranking de instrucciones..."
+echo "Generando figuras globales..."
+python3 "$SCRIPT_DIR/grafica_ocupacion_vl.py" || echo "Error al generar figura de ocupacion de VL" >&2
+python3 "$SCRIPT_DIR/grafica_escalabilidad_vlen.py" || echo "Error al generar figuras de escalabilidad VLEN" >&2
 
-python3 grafica_ocupacion_vl.py >/dev/null 2>&1 || echo "Error al generar figura de ocupacion de VL"
-cd FIGURAS && python3 ../ranking_instrucciones.py >/dev/null 2>&1 || echo "Error al generar el ranking" && cd -
+echo "Generando ranking de instrucciones..."
+python3 "$SCRIPT_DIR/ranking_instrucciones.py" || echo "Error al generar el ranking" >&2
 
 echo "Procesamiento completado."

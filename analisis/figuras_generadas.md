@@ -3,11 +3,11 @@
 ## 1. Figuras por benchmark (capítulos 3 y 4)
 
 Generadas por `analisis/generar_figuras.sh`, que recorre todos los JSON de
-`resultados/` (sin argumentos) e invoca a `rave-ext/utils/generate_figures.py`
-para cada uno. Al terminar, el mismo script ejecuta también el ranking de
-instrucciones (sección 2).
+`resultados/` (sin argumentos) e invoca a `rave-ext/utils/figures/generate_figures.py`
+para cada uno. Al terminar, el mismo script ejecuta también las figuras globales
+(sección 1.1) y el ranking de instrucciones (sección 2).
 
-Ubicación: `analisis/FIGURAS/<carpeta de resultados>/<BENCHMARK>/<region>/*.png`
+Ubicación: `analisis/output/individuales/<carpeta de resultados>/<BENCHMARK>/<region>/*.png`
 (se replica la estructura de `resultados/`; región `GLOBAL_REGION`).
 Cada figura se omite si el JSON no contiene los datos que necesita.
 
@@ -26,7 +26,7 @@ Cada figura se omite si el JSON no contiene los datos que necesita.
 
 ## 1.1 Figuras globales de ocupación y longitud vectorial
 Generadas por `analisis/grafica_ocupacion_vl.py` y `analisis/grafica_escalabilidad_vlen.py` (también invocados desde `analisis/generar_figuras.sh`).
-Ubicación: `analisis/FIGURAS/*.png`.
+Ubicación: `analisis/output/globales/*.png` (y `ocupacion_vl.csv`).
 
 | Fichero | Contenido |
 | --- | --- |
@@ -42,7 +42,7 @@ Generado por `analisis/ranking_instrucciones.py`, cuya ejecución está concaten
 al final de `analisis/generar_figuras.sh`, a partir de los JSON de `resultados/`
 (192 configuraciones; 7 secciones, 44 familias y 133 instrucciones RVV).
 
-Salidas en `analisis/salida_ranking/`:
+Salidas en `analisis/output/ranking/`:
 
 CSV:
 - `ranking_prevalencia_instrucciones.csv` y `ranking_prevalencia_familias.csv`: prevalencia (nº de aplicaciones presentes), frecuencias media/mediana/cuartiles/P90, participación global y por sección.
@@ -51,7 +51,7 @@ CSV:
 - `instrucciones_por_aplicacion.csv`: conteos y frecuencias por aplicación.
 - `resumen.json`: resumen de la ejecución.
 
-Figuras en `analisis/salida_ranking/figuras/`:
+Figuras en `analisis/output/ranking/figuras/`:
 
 | Fichero | Contenido |
 | --- | --- |

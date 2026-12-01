@@ -15,7 +15,7 @@ Genera, para el punto 2 de docs/tareas actuales.md:
   * heatmap de presencia por aplicacion.
 
 Los datos se leen de ../resultados. Las figuras y CSV se escriben en
-salida_ranking/.
+output/ranking/.
 """
 
 from __future__ import annotations
@@ -39,7 +39,7 @@ LIBS = BASE / "python_libs"
 if LIBS.is_dir():
     sys.path.insert(0, str(LIBS))
 
-os.environ.setdefault("MPLCONFIGDIR", str(BASE / ".matplotlib"))
+os.environ.setdefault("MPLCONFIGDIR", os.path.join(os.environ.get("TMPDIR", "/tmp"), "mplconfig"))
 os.environ.setdefault("MPLBACKEND", "Agg")
 
 try:
@@ -1074,7 +1074,7 @@ def main() -> int:
     parser.add_argument(
         "--salida",
         type=Path,
-        default=BASE / "salida_ranking",
+        default=BASE / "output" / "ranking",
         help="Directorio de salida para CSV y figuras.",
     )
     parser.add_argument("--top", type=int, default=20, help="Número de elementos en los rankings globales.")

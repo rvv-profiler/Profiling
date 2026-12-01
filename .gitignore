@@ -42,3 +42,4 @@ compile_commands.json
 *.dSYM/
 
 # NOTA: resultados/ se versiona a proposito, incluidos sus .json y .log.
+analisis/output/

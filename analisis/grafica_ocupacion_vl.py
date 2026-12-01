@@ -18,8 +18,8 @@ Uso:
 
 Opciones:
     -i, --input-dir <dir>   Directorio base de resultados (por defecto: busca ./resultados o ../resultados).
-    -o, --output <archivo>  Ruta de la figura generada (por defecto: analisis/FIGURAS/grafica_ocupacion_vl.png).
-    --csv <archivo>         Ruta para exportar datos completos a CSV (por defecto: analisis/FIGURAS/ocupacion_vl.csv).
+    -o, --output <archivo>  Ruta de la figura generada (por defecto: analisis/output/globales/grafica_ocupacion_vl.png).
+    --csv <archivo>         Ruta para exportar datos completos a CSV (por defecto: analisis/output/globales/ocupacion_vl.csv).
     --dpi <int>             Resolución DPI de la imagen (por defecto: 300).
 """
 
@@ -38,7 +38,7 @@ LIBS_DIR = BASE_DIR / "python_libs"
 if LIBS_DIR.is_dir():
     sys.path.insert(0, str(LIBS_DIR))
 
-os.environ.setdefault("MPLCONFIGDIR", str(BASE_DIR / ".matplotlib"))
+os.environ.setdefault("MPLCONFIGDIR", os.path.join(os.environ.get("TMPDIR", "/tmp"), "mplconfig"))
 os.environ.setdefault("MPLBACKEND", "Agg")
 
 try:
@@ -61,14 +61,19 @@ COLORES_TAMANOS = {
 
 
 def buscar_directorio_resultados(input_dir: str | None) -> Path:
-    """Localiza el directorio 'resultados'."""
+    """Localiza el directorio de resultados de RiVEC."""
     if input_dir:
         p = Path(input_dir).resolve()
         if p.is_dir():
+            if not any(p.glob("*/*.json")) and (p / "rivec").is_dir():
+                return (p / "rivec").resolve()
             return p
         sys.exit(f"Error: El directorio indicado '{input_dir}' no existe.")
 
     candidatos = [
+        BASE_DIR.parent / "resultados" / "rivec",
+        Path.cwd() / "resultados" / "rivec",
+        BASE_DIR / "resultados" / "rivec",
         BASE_DIR.parent / "resultados",
         Path.cwd() / "resultados",
         BASE_DIR / "resultados",
@@ -600,22 +605,22 @@ def main() -> None:
     )
     parser.add_argument(
         "-o", "--output",
-        default=str(BASE_DIR / "FIGURAS" / "grafica_ocupacion_vl.png"),
+        default=str(BASE_DIR / "output" / "globales" / "grafica_ocupacion_vl.png"),
         help="Ruta del archivo de imagen de salida (.png)",
     )
     parser.add_argument(
         "--output-bars",
-        default=str(BASE_DIR / "FIGURAS" / "grafica_avl_bytes_barras.png"),
-        help="Ruta de la figura de barras de bytes AVL (.png) (por defecto: FIGURAS/grafica_avl_bytes_barras.png)",
+        default=str(BASE_DIR / "output" / "globales" / "grafica_avl_bytes_barras.png"),
+        help="Ruta de la figura de barras de bytes AVL (.png) (por defecto: output/globales/grafica_avl_bytes_barras.png)",
     )
     parser.add_argument(
         "--output-bars-rvl",
-        default=str(BASE_DIR / "FIGURAS" / "grafica_rvl_bytes_barras.png"),
-        help="Ruta de la figura de barras de bytes RVL (.png) (por defecto: FIGURAS/grafica_rvl_bytes_barras.png)",
+        default=str(BASE_DIR / "output" / "globales" / "grafica_rvl_bytes_barras.png"),
+        help="Ruta de la figura de barras de bytes RVL (.png) (por defecto: output/globales/grafica_rvl_bytes_barras.png)",
     )
     parser.add_argument(
         "--csv",
-        default=str(BASE_DIR / "FIGURAS" / "ocupacion_vl.csv"),
+        default=str(BASE_DIR / "output" / "globales" / "ocupacion_vl.csv"),
         help="Ruta para exportar el archivo CSV de datos",
     )
     parser.add_argument(

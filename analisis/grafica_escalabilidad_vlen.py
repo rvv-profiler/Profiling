@@ -30,7 +30,7 @@ LIBS_DIR = BASE_DIR / "python_libs"
 if LIBS_DIR.is_dir():
     sys.path.insert(0, str(LIBS_DIR))
 
-os.environ.setdefault("MPLCONFIGDIR", str(BASE_DIR / ".matplotlib"))
+os.environ.setdefault("MPLCONFIGDIR", os.path.join(os.environ.get("TMPDIR", "/tmp"), "mplconfig"))
 os.environ.setdefault("MPLBACKEND", "Agg")
 
 try:
@@ -64,14 +64,19 @@ MARKERS_BENCHMARKS = ["o", "s", "^", "D", "v", "<", ">", "p", "*", "h", "X", "d"
 
 
 def buscar_directorio_resultados(input_dir: str | None) -> Path:
-    """Localiza el directorio 'resultados'."""
+    """Localiza el directorio de resultados de RiVEC."""
     if input_dir:
         p = Path(input_dir).resolve()
         if p.is_dir():
+            if not any(p.glob("*/*.json")) and (p / "rivec").is_dir():
+                return (p / "rivec").resolve()
             return p
         sys.exit(f"Error: El directorio indicado '{input_dir}' no existe.")
 
     candidatos = [
+        BASE_DIR.parent / "resultados" / "rivec",
+        Path.cwd() / "resultados" / "rivec",
+        BASE_DIR / "resultados" / "rivec",
         BASE_DIR.parent / "resultados",
         Path.cwd() / "resultados",
         BASE_DIR / "resultados",
@@ -390,13 +395,13 @@ def main() -> None:
     )
     parser.add_argument(
         "--output-heatmap",
-        default=str(BASE_DIR / "FIGURAS" / "heatmap_vlen_escalabilidad.png"),
-        help="Ruta del heatmap de escalabilidad (.png) (por defecto: FIGURAS/heatmap_vlen_escalabilidad.png)",
+        default=str(BASE_DIR / "output" / "globales" / "heatmap_vlen_escalabilidad.png"),
+        help="Ruta del heatmap de escalabilidad (.png) (por defecto: output/globales/heatmap_vlen_escalabilidad.png)",
     )
     parser.add_argument(
         "--output-curvas",
-        default=str(BASE_DIR / "FIGURAS" / "curvas_vlen_escalabilidad.png"),
-        help="Ruta del gráfico de líneas de escalabilidad (.png) (por defecto: FIGURAS/curvas_vlen_escalabilidad.png)",
+        default=str(BASE_DIR / "output" / "globales" / "curvas_vlen_escalabilidad.png"),
+        help="Ruta del gráfico de líneas de escalabilidad (.png) (por defecto: output/globales/curvas_vlen_escalabilidad.png)",
     )
     parser.add_argument(
         "--dpi",
