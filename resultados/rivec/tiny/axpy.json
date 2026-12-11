@@ -1,7 +1,7 @@
 {
   "generator": "RAVE",
   "schema_version": "2.0.1",
-  "binary": "axpy_vector.exe",
+  "binary": "RiVEC/_axpy/bin/axpy_vector.exe",
   "vlen_bits": 16384,
   "trace_extended": true,
   "accumulate_regions": false,
@@ -17,13 +17,13 @@
       "parent": null,
       "counters": {
         "moved_bytes": {
-          "total": 12893398,
-          "scalar": 6601942,
+          "total": 12896249,
+          "scalar": 6604793,
           "vector": 6291456
         },
         "flops": {
-          "total": 1310749,
-          "scalar": 786461,
+          "total": 1310746,
+          "scalar": 786458,
           "vector": 524288
         },
         "global_stats": {
@@ -359,8 +359,8 @@
         "memory_addresses": {
         },
         "instructions_previous_version": {
-          "total": 3850084,
-          "scalar": 3844964,
+          "total": 3849300,
+          "scalar": 3844180,
           "vsetvl": 1024,
           "vector": 4096,
           "sew": [
@@ -746,7 +746,7 @@
     },
     {
       "id": 1,
-      "name": "AXPY_REGION",
+      "name": "KERNEL",
       "nesting": 1,
       "rank": 0,
       "thread": 0,
@@ -754,8 +754,8 @@
       "parent": "GLOBAL_REGION",
       "counters": {
         "moved_bytes": {
-          "total": 6291488,
-          "scalar": 32,
+          "total": 6291456,
+          "scalar": 0,
           "vector": 6291456
         },
         "flops": {
@@ -1096,8 +1096,8 @@
         "memory_addresses": {
         },
         "instructions_previous_version": {
-          "total": 11277,
-          "scalar": 6157,
+          "total": 11269,
+          "scalar": 6149,
           "vsetvl": 1024,
           "vector": 4096,
           "sew": [
